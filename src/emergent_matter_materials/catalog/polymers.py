@@ -762,6 +762,132 @@ nylon12_sls = Material(
 )
 
 
+# ── Unfilled nylon 6/6 ─────────────────────────────────────────────────────
+
+_CELANESE_ZYTEL_101L = (
+    "Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), "
+    "retrieved 2026-12-25 from https://quickparts.com/wp-content/uploads/2023/04/"
+    "zytel%C2%AE-101l-nc010-gb.pdf"
+)
+
+nylon66_unfilled = Material(
+    s_id="nylon66_unfilled",
+    s_description="Unfilled injection-moulded nylon 6/6 (Celanese Zytel 101L)",
+    s_category="polymer",
+    s_specification="Celanese Zytel 101L NC010, lubricated PA66, ISO 16396-PA66,,M1G1NR,S14-030",
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-25",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=3.1e9,
+            s_units="Pa",
+            s_source=_CELANESE_ZYTEL_101L + " -- Tensile Modulus = 3100 MPa dry (ISO 527-1/-2)",
+            s_condition="23 C, dry as moulded",
+            s_confidence="datasheet",
+            s_notes=(
+                "1400 MPa conditioned. Nylon 6/6 takes up water from room air, so a part in "
+                "service sits nearer the conditioned value."
+            ),
+        ),
+        poisson_ratio=_PV(
+            d_value=0.37,
+            s_units="",
+            s_source=_CELANESE_ZYTEL_101L + " -- Poisson's ratio = 0.37 dry",
+            s_condition="dry as moulded",
+            s_confidence="datasheet",
+            s_notes="0.43 conditioned.",
+        ),
+        yield_stress=_PV(
+            d_value=82e6,
+            s_units="Pa",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Yield stress, 50 mm/min = 82 MPa dry (ISO 527-1/-2)",
+            s_condition="23 C, dry as moulded",
+            s_confidence="datasheet",
+            s_notes="55 MPa conditioned.",
+        ),
+        density=_PV(
+            d_value=1140.0,
+            s_units="kg/m^3",
+            s_source=_CELANESE_ZYTEL_101L + " -- Density = 1140 kg/m^3 dry (ISO 1183)",
+            s_condition="dry as moulded",
+            s_confidence="datasheet",
+        ),
+    ),
+    electromagnetic=Electromagnetic(
+        resistivity_at_20C=_PV(
+            d_value=1e12,
+            s_units="Ohm*m",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Volume resistivity = 1E12 Ohm.m dry (IEC 62631-3-1)",
+            s_condition="dry as moulded",
+            s_confidence="datasheet",
+            s_notes="1E10 Ohm*m conditioned.",
+        ),
+        relative_permittivity=_PV(
+            d_value=3.5,
+            s_units="",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Relative permittivity, 1 MHz = 3.5 dry (IEC 62631-2-1)",
+            s_condition="1 MHz, dry as moulded",
+            s_confidence="datasheet",
+            s_notes="4 at 1 MHz conditioned; 3.8 dry and 11 conditioned at 100 Hz.",
+        ),
+        dielectric_strength=_PV(
+            d_value=32e6,
+            s_units="V/m",
+            s_source=_CELANESE_ZYTEL_101L + " -- Electric strength = 32 kV/mm dry (IEC 60243-1)",
+            s_condition="dry as moulded",
+            s_confidence="datasheet",
+            s_notes="28 kV/mm conditioned.",
+        ),
+    ),
+    thermal=Thermal(
+        thermal_conductivity=_PV(
+            d_value=0.24,
+            s_units="W/(m*K)",
+            s_source=_CELANESE_ZYTEL_101L + " -- Thermal conductivity = 0.24 W/(m K) (ISO 22007-2)",
+            s_condition="solid",
+            s_confidence="datasheet",
+        ),
+        specific_heat=_PV(
+            d_value=1680.0,
+            s_units="J/(kg*K)",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Spec. heat capacity solid = 1680 J/(kg K) (the maker's own method)",
+            s_condition="solid",
+            s_confidence="datasheet",
+        ),
+        thermal_expansion=_PV(
+            d_value=100e-6,
+            s_units="1/K",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Coeff. of linear therm. expansion, parallel = 100 E-6/K (ISO 11359-1/-2)",
+            s_condition="along the flow, dry as moulded",
+            s_confidence="datasheet",
+            s_notes="110 E-6/K across the flow.",
+        ),
+        glass_transition=_PV(
+            d_value=70.0,
+            s_units="C",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Glass transition temperature, 10 C/min = 70 C dry (ISO 11357-1/-3)",
+            s_condition="10 C/min, dry as moulded",
+            s_confidence="datasheet",
+            s_notes="40 C conditioned.",
+        ),
+        melting_temp=_PV(
+            d_value=262.0,
+            s_units="C",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Melting temperature, 10 C/min = 262 C (ISO 11357-1/-3)",
+            s_condition="10 C/min",
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
 # ── DuPont Nomex 410 calendered aramid paper ───────────────────────────────
 #
 # v0.2.2 addition. The dominant motor stator slot-liner insulation.
@@ -1810,6 +1936,88 @@ stycast_2850ft = Material(
 )
 
 
+# ── FR-4 glass-epoxy laminate ──────────────────────────────────────────────
+#
+# The bare laminate. A circuit board carries copper, solder mask and parts on
+# top of it, so its mass comes from its maker.
+
+_ROECHLING_EPF_S3 = (
+    "Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version "
+    "1.0), retrieved 2026-12-25 from https://www.roechling.com/fileadmin/assets/56/66/"
+    "Durostone%C2%AE%20EPF%20S3%20%E2%80%93%20Technical%20Data%20Sheet%20(IT)%20"
+    "%5B716656%5D.pdf. Average values"
+)
+
+fr4_laminate = Material(
+    s_id="fr4_laminate",
+    s_description="FR-4 glass-cloth epoxy laminate, the base of a circuit board",
+    s_category="composite",
+    s_specification="NEMA FR-4 / IEC 60893 EPGC 202 (Roechling Durostone EPF S3)",
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-25",
+    structural=Structural(
+        ultimate_tensile=_PV(
+            d_value=440e6,
+            s_units="Pa",
+            s_source=_ROECHLING_EPF_S3 + " -- Tensile strength = 440 MPa (ISO 527)",
+            s_condition="parallel to the lamination",
+            s_confidence="datasheet",
+        ),
+        flexural_strength=_PV(
+            d_value=540e6,
+            s_units="Pa",
+            s_source=_ROECHLING_EPF_S3 + " -- Flexural strength = 540 MPa (ISO 178)",
+            s_condition="perpendicular to the lamination",
+            s_confidence="datasheet",
+            s_notes=(
+                "The sheet's 24 GPa is a modulus in bending (ISO 178), so youngs_modulus stays "
+                "empty."
+            ),
+        ),
+        compressive_strength=_PV(
+            d_value=580e6,
+            s_units="Pa",
+            s_source=_ROECHLING_EPF_S3 + " -- Compressive strength = 580 MPa (ISO 604)",
+            s_condition="perpendicular to the lamination",
+            s_confidence="datasheet",
+        ),
+        density=_PV(
+            d_value=1900.0,
+            s_units="kg/m^3",
+            s_source=_ROECHLING_EPF_S3 + " -- Density = 1.90 g/cm^3 (ISO 1183)",
+            s_confidence="datasheet",
+        ),
+    ),
+    electromagnetic=Electromagnetic(
+        relative_permittivity=_PV(
+            d_value=5.0,
+            s_units="",
+            s_source=_ROECHLING_EPF_S3
+            + " -- Relative permittivity (50 Hz / 1 MHz) = 5 (IEC 60250)",
+            s_condition="50 Hz and 1 MHz",
+            s_confidence="datasheet",
+        ),
+        dielectric_strength=_PV(
+            d_value=16e6,
+            s_units="V/m",
+            s_source=_ROECHLING_EPF_S3 + " -- Electric strength, 90 C under oil = 16 kV/mm "
+            "(IEC 60243)",
+            s_condition="90 C under oil, perpendicular to the lamination",
+            s_confidence="datasheet",
+        ),
+    ),
+    thermal=Thermal(
+        max_operating_temp=_PV(
+            d_value=130.0,
+            s_units="C",
+            s_source=_ROECHLING_EPF_S3 + " -- Temperature index = 130 (IEC 60216)",
+            s_condition="temperature index per IEC 60216",
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
 # ── BASF Elastollan 1195 A: Shore 95A polyether TPU (soft-robotics / flexure grade)
 #
 # The v0.2.0 catalog deleted tpu_95a for MatWeb sourcing. The BASF product
@@ -1864,8 +2072,10 @@ CATALOG: dict[str, Material] = {
     nylon12_sls.s_id: nylon12_sls,
     pla_3dprint.s_id: pla_3dprint,
     petg_3dprint.s_id: petg_3dprint,
+    nylon66_unfilled.s_id: nylon66_unfilled,
     kapton_hn.s_id: kapton_hn,
     stycast_2850ft.s_id: stycast_2850ft,
+    fr4_laminate.s_id: fr4_laminate,
     tpu_elastollan_1195a.s_id: tpu_elastollan_1195a,
     nomex_410.s_id: nomex_410,
     mw_pai_class_200.s_id: mw_pai_class_200,
@@ -1875,11 +2085,13 @@ CATALOG: dict[str, Material] = {
 
 __all__ = [
     "CATALOG",
+    "fr4_laminate",
     "kapton_hn",
     "mw_pai_class_200",
     "mw_pur_class_130",
     "nomex_410",
     "nylon12_sls",
+    "nylon66_unfilled",
     "peek_unfilled",
     "pei_ultem_1010",
     "petg_3dprint",
