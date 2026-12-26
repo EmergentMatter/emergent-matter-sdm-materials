@@ -122,6 +122,9 @@ _ALIASES: dict[str, str] = {
     "MW_PAI_200": "mw_pai_class_200",
     "MW_PUR_130": "mw_pur_class_130",
 
+    # ── Adhesives
+    "Loctite_326": "loctite_aa_326",
+
     # ── Soft magnetic
     "M19":        "m19_silicon_steel",
     "M270_35A":   "m270_35a_silicon_steel",

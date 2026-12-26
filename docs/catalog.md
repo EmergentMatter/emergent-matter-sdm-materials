@@ -2,7 +2,7 @@
 
 **This document is auto-generated. Edit the Python catalog files, then regenerate with `uv run python scripts/generate_catalog_doc.py`. Do not hand-edit this file.**
 
-_Last generated: 2026-12-25 08:49 UTC_
+_Last generated: 2026-12-26 14:21 UTC_
 
 ---
 
@@ -10,15 +10,15 @@ _Last generated: 2026-12-25 08:49 UTC_
 
 **Catalog version:** `1.1.1` &nbsp;·&nbsp; **Package version:** `1.1.1`
 
-**44 materials** &nbsp;·&nbsp; **473 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
+**46 materials** &nbsp;·&nbsp; **494 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
 
 **Confidence breakdown:**
 
 | `s_confidence` | Count | Share |
 |---|---:|---:|
-| `measured` | 8 | 1.7% |
-| `datasheet` | 329 | 69.6% |
-| `standard` | 136 | 28.8% |
+| `measured` | 8 | 1.6% |
+| `datasheet` | 350 | 70.9% |
+| `standard` | 136 | 27.5% |
 
 **By category:**
 
@@ -29,8 +29,8 @@ _Last generated: 2026-12-25 08:49 UTC_
 | `elastomer` | 1 |
 | `magnet` | 8 |
 | `metal` | 14 |
-| `polymer` | 11 |
-| `soft_magnetic` | 7 |
+| `polymer` | 12 |
+| `soft_magnetic` | 8 |
 
 ---
 
@@ -49,6 +49,7 @@ _Last generated: 2026-12-25 08:49 UTC_
 | `fr4_laminate` | composite | NEMA FR-4 / IEC 60893 EPGC 202 (Roechling Durostone EPF S3) |
 | `hiperco_50` | soft_magnetic | Carpenter Hiperco 50 / ASTM A801 Alloy Type 1 / MIL A 47182, 0.014 in (0.355 mm) strip,... |
 | `kapton_hn` | polymer | DuPont Kapton HN polyimide film, 25 um / 1 mil nominal gauge (product specification H-3... |
+| `loctite_aa_326` | polymer | Henkel LOCTITE AA 326 (LOCTITE 326), one-component anaerobic polyurethane methacrylate,... |
 | `m19_silicon_steel` | soft_magnetic | Cleveland-Cliffs (formerly AK Steel) DI-MAX M-19, ASTM A677 grade 36F155, 29 gauge (0.0... |
 | `m270_35a_silicon_steel` | soft_magnetic | EN 10106 M270-35A (specific core loss 2.70 W/kg at 1.5T/50Hz, 0.35 mm thickness) |
 | `metglas_2605sa1` | soft_magnetic | Hitachi Metals / Proterial / Metglas Inc. 2605SA1 amorphous alloy ribbon (Fe78B13Si9, 2... |
@@ -71,6 +72,7 @@ _Last generated: 2026-12-25 08:49 UTC_
 | `pla_3dprint` | polymer | Prusament PLA, Prusa Research a.s. (FDM filament, 1.75 mm diameter, line-standard mecha... |
 | `pure_copper` | metal | UNS C10100 (OFE copper) per ASTM B187, annealed, 101% IACS |
 | `smco_2_17` | magnet | Arnold Recoma 28 / Sm2Co17 sintered SmCo, transverse-pressed (BHmax nominal 28 MGOe = 2... |
+| `somaloy_700_3p` | soft_magnetic | Höganäs Somaloy 700 3P (7.57): 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, stea... |
 | `stainless_17_4ph_h900` | metal | UNS S17400 / ASTM A693 Grade 630 / AMS 5604 (sheet, strip, plate), Condition H 900: sol... |
 | `stainless_304` | metal | AISI 304 / UNS S30400 / EN 1.4301, annealed |
 | `stainless_316` | metal | AISI 316 / UNS S31600 / EN 1.4401, annealed |
@@ -108,6 +110,7 @@ _Last generated: 2026-12-25 08:49 UTC_
 | `FR4` | `fr4_laminate` |
 | `Hiperco` | `hiperco_50` |
 | `Kapton_HN` | `kapton_hn` |
+| `Loctite_326` | `loctite_aa_326` |
 | `M19` | `m19_silicon_steel` |
 | `M270_35A` | `m270_35a_silicon_steel` |
 | `MW_PAI_200` | `mw_pai_class_200` |
@@ -1165,6 +1168,38 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | `specific_heat` | 1090.0 J/(kg*K) | differential calorimetry; temperature not stated on the sheet | `datasheet` | DuPont 'Kapton HN Polyimide Film' technical data sheet, document QE-10206 (03/26), published by Qnity Electronics (the DuPont electronics... |
 | `thermal_expansion` | 2.000e-05 1/K | -14 to 38 C, ASTM D-696, as-received film | `datasheet` | DuPont 'Kapton HN Polyimide Film' technical data sheet, document QE-10206 (03/26), published by Qnity Electronics (the DuPont electronics... |
 
+### `loctite_aa_326`
+
+**Description:** LOCTITE AA 326 acrylic adhesive, used to bond ferrites in electric motors
+
+**Specification:** Henkel LOCTITE AA 326 (LOCTITE 326), one-component anaerobic polyurethane methacrylate, with Activator 7649; recommended gap 0.1 mm, 0.5 mm at most
+
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-26
+
+#### Structural
+
+**Strength basis:** none (no `yield_stress` or `ultimate_tensile`)
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 3.000e+08 Pa | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+| `density` | 1050.0 kg/m^3 | 23 C, uncured | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+
+#### Electromagnetic
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `resistivity_at_20C` | 2.000e+11 Ohm*m | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+| `dielectric_strength` | 3.000e+07 V/m | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+| `relative_permittivity` | 5.6 | 100 Hz, cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_conductivity` | 0.1 W/(m*K) | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+| `thermal_expansion` | 8.000e-05 1/K | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+
 ### `mw_pai_class_200`
 
 **Description:** Magnet wire enamel: polyamide-imide (PAI) film, NEMA MW 35-C Class 200: bulk polymer properties (PAI resin)
@@ -1717,6 +1752,45 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | `thermal_expansion` | 1.200e-05 1/K | room temperature; range not stated on the sheet | `datasheet` | Magnetic Shield Corporation (Perfection Mica Company), 'MuMETAL Stress Annealed Sheet' data sheet (undated; typical values 'based on the... |
 | `curie_temp` | 420.0 C | perfection annealed | `datasheet` | Magnetic Shield Corporation (Perfection Mica Company), 'MuMETAL Stress Annealed Sheet' data sheet (undated; typical values 'based on the... |
 | `melting_temp` | 1450.0 C | single value published (no solidus/liquidus split) | `datasheet` | Magnetic Shield Corporation (Perfection Mica Company), 'MuMETAL Stress Annealed Sheet' data sheet (undated; typical values 'based on the... |
+
+### `somaloy_700_3p`
+
+**Description:** Somaloy 700 3P insulated iron powder (soft magnetic composite), 7.57 g/cm^3
+
+**Specification:** Höganäs Somaloy 700 3P (7.57): 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C
+
+**Category:** `soft_magnetic` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-26
+
+#### Structural
+
+**Strength basis:** `yield_stress` &nbsp;·&nbsp; 65.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 1.900e+11 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `poisson_ratio` | 0.23 | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `yield_stress` | 6.500e+07 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `ultimate_tensile` | 6.500e+07 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `flexural_strength` | 1.250e+08 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; the same at 150 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `compressive_strength` | 5.500e+08 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `density` | 7570.0 kg/m^3 | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+
+#### Electromagnetic
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `resistivity_at_20C` | 2.000e-04 Ohm*m | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; ring of 55 mm outside, 45 mm inside, 5 mm high; the sheet names no temperature | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `relative_permeability` | 850.0 | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `saturation_flux` | 2.113 T | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; polarization at 304777 A/m | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `coercivity` | 217.0 A/m | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `core_loss` | 10 W/kg | B_ref=1.5 T, f_ref=50 Hz; 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; ring of 55 mm outside, 45 mm inside, 5 mm high | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_conductivity` | 25 W/(m*K) | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `thermal_expansion` | 1.100e-05 1/K | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
 
 ### `vitroperm_500f`
 

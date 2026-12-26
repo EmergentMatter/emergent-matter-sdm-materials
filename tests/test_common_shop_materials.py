@@ -1,8 +1,9 @@
 """Pins the common shop materials to their sources: sheet and spring steel, bearing steel,
-fastener steel, free-cutting brass, nylon 6/6 and FR-4.
+fastener steel, free-cutting brass, nylon 6/6, FR-4, pressed iron powder and a structural
+adhesive.
 
 The table holds every stored value as the number that its source prints, times the conversion to
-SI, read from the documents named in ``s_source`` on 2026-12-25.
+SI, read from the documents named in ``s_source`` on the day named there.
 """
 
 from __future__ import annotations
@@ -67,7 +68,58 @@ PRINTED = {
         "E_dielectric": 16e6,
         "T_max": 130.0,
     },
+    "somaloy_700_3p": {
+        "rho": 7.57e3,
+        "E": 190e3 * MPA,
+        "nu": 0.23,
+        "sigma_y": 65 * MPA,
+        "UTS": 65 * MPA,
+        "sigma_flex": 125 * MPA,
+        "sigma_c": 550 * MPA,
+        "resistivity": 200e-6,
+        "mu_r": 850.0,
+        "B_sat": 2.113,
+        "H_c": 217.0,
+        "core_loss": 10.0,
+        "k_thermal": 25.0,
+        "CTE": 11e-6,
+    },
+    "loctite_aa_326": {
+        "rho": 1.05e3,
+        "E": 300 * MPA,
+        "resistivity": 2e13 * 1e-2,
+        "epsilon_r": 5.6,
+        "E_dielectric": 30e6,
+        "k_thermal": 0.1,
+        "CTE": 80e-6,
+    },
 }
+
+#: Somaloy 700 3P's magnetising curve as its sheet prints it: H in A/m, B in T.
+PRINTED_CURVE = [
+    (0, 0.00),
+    (57, 0.02),
+    (96, 0.05),
+    (159, 0.11),
+    (218, 0.18),
+    (449, 0.48),
+    (624, 0.64),
+    (929, 0.85),
+    (1466, 1.06),
+    (2471, 1.25),
+    (5041, 1.45),
+    (11450, 1.65),
+    (25469, 1.85),
+    (49777, 2.01),
+    (74777, 2.09),
+    (99777, 2.15),
+    (124777, 2.20),
+    (149777, 2.25),
+    (189777, 2.32),
+    (229777, 2.38),
+    (279777, 2.46),
+    (304777, 2.50),
+]
 
 
 @pytest.mark.parametrize(
@@ -99,14 +151,29 @@ def test_no_value_is_stored_that_the_table_does_not_hold(s_id):
         ("C36000", "c36000_free_cutting_brass"),
         ("Zytel_101L", "nylon66_unfilled"),
         ("FR4", "fr4_laminate"),
+        ("Loctite_326", "loctite_aa_326"),
     ],
 )
 def test_trade_name_resolves(s_alias, s_id):
     assert get_material(s_alias).s_id == s_id
 
 
-def test_sheet_without_a_minimum_strength_offers_no_allowable():
-    assert get_material("steel_a1008_cs").structural.s_strength_basis == "unknown"
+def test_powder_curve_is_the_table_its_sheet_prints():
+    curve = get_material("somaloy_700_3p").electromagnetic.bh_curve
+    printed_h, printed_b = zip(*PRINTED_CURVE, strict=True)
+    assert curve.d_H_table_A_m == pytest.approx(printed_h, rel=1e-9)
+    assert curve.d_B_table_T == pytest.approx(printed_b, rel=1e-9)
+
+
+@pytest.mark.parametrize("s_id", ["steel_a1008_cs", "loctite_aa_326"])
+def test_entry_without_a_strength_to_design_by_offers_no_allowable(s_id):
+    assert get_material(s_id).structural.s_strength_basis == "unknown"
+
+
+def test_adhesive_names_what_a_joint_holds():
+    notes = get_material("loctite_aa_326").structural.youngs_modulus.s_notes
+    assert "24 N/mm^2 in tension" in notes
+    assert "15.2 N/mm^2 in lap shear" in notes
 
 
 def test_dry_values_of_nylon_name_the_conditioned_ones():

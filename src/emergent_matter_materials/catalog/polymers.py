@@ -1936,6 +1936,98 @@ stycast_2850ft = Material(
 )
 
 
+# ── LOCTITE AA 326 structural adhesive ─────────────────────────────────────
+
+_HENKEL_AA_326 = (
+    "Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from "
+    "https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en_GL.pdf"
+)
+_CURED_AA_326 = "cured for 7 days at 23 C"
+
+loctite_aa_326 = Material(
+    s_id="loctite_aa_326",
+    s_description="LOCTITE AA 326 acrylic adhesive, used to bond ferrites in electric motors",
+    s_category="polymer",
+    s_specification=(
+        "Henkel LOCTITE AA 326 (LOCTITE 326), one-component anaerobic polyurethane methacrylate, "
+        "with Activator 7649; recommended gap 0.1 mm, 0.5 mm at most"
+    ),
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-26",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=300e6,
+            s_units="Pa",
+            s_source=_HENKEL_AA_326 + " -- Tensile Modulus = 300 N/mm^2 (ISO 527-2)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+            s_notes=(
+                "What the sheet says of its strength, which has no slot here: a joint on "
+                "grit-blasted steel holds 24 N/mm^2 in tension (ISO 6922) and 15.2 N/mm^2 in lap "
+                "shear (ISO 4587), after 24 h at 23 C with the activator on one side. Heat "
+                "weakens it: the sheet's curve of lap shear strength, read by eye, has about 88 % "
+                "left at 50 C, 52 % at 80 C and 35 % at 100 C. The cured adhesive itself breaks "
+                "at 34 N/mm^2, stretched by 135 % (ISO 527)."
+            ),
+        ),
+        # ultimate_tensile stays out: the adhesive itself holds more than a joint does, and
+        # resolve_design_strength() would hand its 34 N/mm^2 out as the allowable.
+        density=_PV(
+            d_value=1050.0,
+            s_units="kg/m^3",
+            s_source=_HENKEL_AA_326 + " -- Specific Gravity @ 23 C = 1.05",
+            s_condition="23 C, uncured",
+            s_confidence="datasheet",
+            s_notes="The sheet has no density for the cured adhesive.",
+        ),
+    ),
+    electromagnetic=Electromagnetic(
+        resistivity_at_20C=_PV(
+            d_value=2e11,
+            s_units="Ohm*m",
+            s_source=_HENKEL_AA_326 + " -- Volume Resistivity = 2 x 10^13 Ohm*cm (IEC 60093)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+        ),
+        dielectric_strength=_PV(
+            d_value=30e6,
+            s_units="V/m",
+            s_source=_HENKEL_AA_326 + " -- Dielectric Breakdown Strength = 30 kV/mm (IEC 60243-1)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+        ),
+        relative_permittivity=_PV(
+            d_value=5.6,
+            s_units="",
+            s_source=_HENKEL_AA_326 + " -- Dielectric Constant, 100 Hz = 5.6 (IEC 60250)",
+            s_condition="100 Hz, " + _CURED_AA_326,
+            s_confidence="datasheet",
+            s_notes="5.3 at 1 kHz and 4.6 at 1 MHz.",
+        ),
+    ),
+    thermal=Thermal(
+        thermal_conductivity=_PV(
+            d_value=0.1,
+            s_units="W/(m*K)",
+            s_source=_HENKEL_AA_326
+            + " -- Coefficient of Thermal Conductivity = 0.1 W/(m.K) (ISO 8302)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+        ),
+        # specific_heat stays out too: the sheet's 0.3 kJ/(kg*K) is less than a third of what
+        # nylon and polyimide hold in this catalog, too little for a plastic.
+        thermal_expansion=_PV(
+            d_value=80e-6,
+            s_units="1/K",
+            s_source=_HENKEL_AA_326
+            + " -- Coefficient of Thermal Expansion = 80 x 10^-6 K^-1 (ISO 11359-2)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
 # ── FR-4 glass-epoxy laminate ──────────────────────────────────────────────
 #
 # The bare laminate. A circuit board carries copper, solder mask and parts on
@@ -2075,6 +2167,7 @@ CATALOG: dict[str, Material] = {
     nylon66_unfilled.s_id: nylon66_unfilled,
     kapton_hn.s_id: kapton_hn,
     stycast_2850ft.s_id: stycast_2850ft,
+    loctite_aa_326.s_id: loctite_aa_326,
     fr4_laminate.s_id: fr4_laminate,
     tpu_elastollan_1195a.s_id: tpu_elastollan_1195a,
     nomex_410.s_id: nomex_410,
@@ -2087,6 +2180,7 @@ __all__ = [
     "CATALOG",
     "fr4_laminate",
     "kapton_hn",
+    "loctite_aa_326",
     "mw_pai_class_200",
     "mw_pur_class_130",
     "nomex_410",
