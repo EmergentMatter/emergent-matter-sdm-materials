@@ -2,7 +2,7 @@
 
 **This document is auto-generated. Edit the Python catalog files, then regenerate with `uv run python scripts/generate_catalog_doc.py`. Do not hand-edit this file.**
 
-_Last generated: 2026-12-26 14:21 UTC_
+_Last generated: 2026-12-26 18:13 UTC_
 
 ---
 
@@ -10,15 +10,15 @@ _Last generated: 2026-12-26 14:21 UTC_
 
 **Catalog version:** `1.1.1` &nbsp;·&nbsp; **Package version:** `1.1.1`
 
-**46 materials** &nbsp;·&nbsp; **494 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
+**47 materials** &nbsp;·&nbsp; **501 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
 
 **Confidence breakdown:**
 
 | `s_confidence` | Count | Share |
 |---|---:|---:|
 | `measured` | 8 | 1.6% |
-| `datasheet` | 350 | 70.9% |
-| `standard` | 136 | 27.5% |
+| `datasheet` | 357 | 71.3% |
+| `standard` | 136 | 27.1% |
 
 **By category:**
 
@@ -29,7 +29,7 @@ _Last generated: 2026-12-26 14:21 UTC_
 | `elastomer` | 1 |
 | `magnet` | 8 |
 | `metal` | 14 |
-| `polymer` | 12 |
+| `polymer` | 13 |
 | `soft_magnetic` | 8 |
 
 ---
@@ -44,6 +44,7 @@ _Last generated: 2026-12-26 14:21 UTC_
 | `alumina_ad96` | ceramic | CoorsTek AD-96, nominal 96% Al2O3 sintered alumina (white), per the CoorsTek Advanced A... |
 | `aluminum_1350_ec` | metal | Aluminium 1350 (EC grade), 61.0% IACS per IEC 60889 (equiv. ASTM B230 wire / B233 redra... |
 | `aluminum_6061_t6` | metal | AA 6061-T6 (solution heat-treated + artificially aged) |
+| `araldite_ly_5052` | polymer | Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, cured for 8 h at 80 C |
 | `c36000_free_cutting_brass` | metal | UNS C36000 leaded brass (Cu 60.0-63.0, Pb 2.5-3.0, Zn balance, wt%) |
 | `c93200_bearing_bronze` | metal | UNS C93200 / SAE 660 high-leaded tin bronze (Cu 81-85, Sn 6.3-7.5, Pb 6-8, Zn 1-4 wt%),... |
 | `fr4_laminate` | composite | NEMA FR-4 / IEC 60893 EPGC 202 (Roechling Durostone EPF S3) |
@@ -1131,6 +1132,33 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 ---
 
 ### Category: `polymer`
+
+### `araldite_ly_5052`
+
+**Description:** Araldite LY 5052 / Aradur 5052 low-viscosity epoxy resin, cured, without fibres
+
+**Specification:** Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, cured for 8 h at 80 C
+
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-26
+
+#### Structural
+
+**Strength basis:** `ultimate_tensile` &nbsp;·&nbsp; 85.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 3.100e+09 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
+| `poisson_ratio` | 0.35 | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
+| `ultimate_tensile` | 8.500e+07 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
+| `flexural_strength` | 1.190e+08 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
+| `density` | 1096.0 kg/m^3 | 25 C, the liquid mix | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_expansion` | 7.100e-05 1/K | 20-120 C mean, cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
+| `glass_transition` | 118.0 C | cured for 1 day at 23 C and 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
 
 ### `kapton_hn`
 

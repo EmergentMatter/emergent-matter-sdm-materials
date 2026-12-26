@@ -1936,6 +1936,103 @@ stycast_2850ft = Material(
 )
 
 
+# ── Araldite LY 5052 / Aradur 5052 epoxy ───────────────────────────────────
+
+_HUNTSMAN_LY_5052 = (
+    "Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated "
+    "readers): https://products.huntsman.com/products/araldite-ly-5052-aradur-5052-evpimhyg. Read "
+    "in the issue of 03/07/2007, retrieved 2026-12-26 from "
+    "https://www.conro.com/downloads/Manuals/ARALDITE-LY-5052-1KG-TDS.pdf. The US issue of 06/2015 "
+    "has the same values in kpsi and F"
+)
+_BAKED_LY_5052 = "cured for 8 h at 80 C"
+
+araldite_ly_5052 = Material(
+    s_id="araldite_ly_5052",
+    s_description="Araldite LY 5052 / Aradur 5052 low-viscosity epoxy resin, cured, without fibres",
+    s_category="polymer",
+    s_specification=(
+        "Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, " + _BAKED_LY_5052
+    ),
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-26",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=3.1e9,
+            s_units="Pa",
+            s_source=_HUNTSMAN_LY_5052 + " -- Tensile modulus = 3000 - 3200 MPa (ISO 527)",
+            s_condition=_BAKED_LY_5052,
+            s_confidence="datasheet",
+            s_notes=(
+                "The middle of the range. 3450 to 3650 MPa when cured for 15 h at 50 C. The sheet "
+                "has no modulus for a warm resin."
+            ),
+        ),
+        poisson_ratio=_PV(
+            d_value=0.35,
+            s_units="",
+            s_source=_HUNTSMAN_LY_5052 + " -- Poisson's ratio = 0.35",
+            s_condition=_BAKED_LY_5052,
+            s_confidence="datasheet",
+        ),
+        ultimate_tensile=_PV(
+            d_value=85e6,
+            s_units="Pa",
+            s_source=_HUNTSMAN_LY_5052 + " -- Tensile strength = 84 - 86 MPa (ISO 527)",
+            s_condition=_BAKED_LY_5052,
+            s_confidence="datasheet",
+            s_notes=(
+                "The middle of the range, and the highest stress: it breaks a little later, at 80 "
+                "to 84 MPa. Of the resin itself. The sheet has no strength for a joint between "
+                "metals."
+            ),
+        ),
+        flexural_strength=_PV(
+            d_value=119e6,
+            s_units="Pa",
+            s_source=_HUNTSMAN_LY_5052 + " -- Flexural strength = 116 - 122 MPa (ISO 178)",
+            s_condition=_BAKED_LY_5052,
+            s_confidence="datasheet",
+            s_notes="The middle of the range.",
+        ),
+        density=_PV(
+            d_value=1096.0,
+            s_units="kg/m^3",
+            s_source=_HUNTSMAN_LY_5052
+            + " -- Density at 25 C = 1.17 g/cm^3 for the resin and 0.94 for the hardener "
+            "(ISO 1675); 138 / (100/1.17 + 38/0.94) = 1.096",
+            s_condition="25 C, the liquid mix",
+            s_confidence="datasheet",
+            s_notes=(
+                "The sheet has none for the cured resin. A resin shrinks as it cures, so expect a "
+                "little more (inferred)."
+            ),
+        ),
+    ),
+    thermal=Thermal(
+        thermal_expansion=_PV(
+            d_value=71e-6,
+            s_units="1/K",
+            s_source=_HUNTSMAN_LY_5052
+            + " -- Coefficient of linear thermal expansion = 71 x 10^-6/K (DIN 53 752)",
+            s_condition="20-120 C mean, " + _BAKED_LY_5052,
+            s_confidence="datasheet",
+        ),
+        glass_transition=_PV(
+            d_value=118.0,
+            s_units="C",
+            s_source=_HUNTSMAN_LY_5052 + " -- T_G = 114 - 122 C (IEC 1006, DSC, 10 K/min)",
+            s_condition="cured for 1 day at 23 C and 8 h at 80 C",
+            s_confidence="datasheet",
+            s_notes=(
+                "The middle of the range. 120 to 134 C when the second step is 4 h at 100 C, and "
+                "52 to 55 C after 2 days at 25 C alone."
+            ),
+        ),
+    ),
+)
+
+
 # ── LOCTITE AA 326 structural adhesive ─────────────────────────────────────
 
 _HENKEL_AA_326 = (
@@ -2167,6 +2264,7 @@ CATALOG: dict[str, Material] = {
     nylon66_unfilled.s_id: nylon66_unfilled,
     kapton_hn.s_id: kapton_hn,
     stycast_2850ft.s_id: stycast_2850ft,
+    araldite_ly_5052.s_id: araldite_ly_5052,
     loctite_aa_326.s_id: loctite_aa_326,
     fr4_laminate.s_id: fr4_laminate,
     tpu_elastollan_1195a.s_id: tpu_elastollan_1195a,
@@ -2178,6 +2276,7 @@ CATALOG: dict[str, Material] = {
 
 __all__ = [
     "CATALOG",
+    "araldite_ly_5052",
     "fr4_laminate",
     "kapton_hn",
     "loctite_aa_326",

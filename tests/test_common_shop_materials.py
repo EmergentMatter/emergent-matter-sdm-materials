@@ -1,9 +1,9 @@
 """Pins the common shop materials to their sources: sheet and spring steel, bearing steel,
-fastener steel, free-cutting brass, nylon 6/6, FR-4, pressed iron powder and a structural
-adhesive.
+fastener steel, free-cutting brass, nylon 6/6, FR-4, pressed iron powder, an adhesive and an epoxy.
 
 The table holds every stored value as the number that its source prints, times the conversion to
-SI, read from the documents named in ``s_source`` on the day named there.
+SI, or as the middle of the range that it prints, read from the documents named in ``s_source`` on
+the day named there.
 """
 
 from __future__ import annotations
@@ -83,6 +83,15 @@ PRINTED = {
         "core_loss": 10.0,
         "k_thermal": 25.0,
         "CTE": 11e-6,
+    },
+    "araldite_ly_5052": {
+        "rho": 138 / (100 / 1.17e3 + 38 / 0.94e3),
+        "E": (3000 + 3200) / 2 * MPA,
+        "nu": 0.35,
+        "UTS": (84 + 86) / 2 * MPA,
+        "sigma_flex": (116 + 122) / 2 * MPA,
+        "CTE": 71e-6,
+        "T_g": (114 + 122) / 2,
     },
     "loctite_aa_326": {
         "rho": 1.05e3,

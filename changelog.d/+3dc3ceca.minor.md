@@ -1,1 +1,1 @@
-Added cold-rolled ASTM A1008 sheet, 1075 spring steel, 52100 bearing steel, class 12.9 fastener steel, C36000 brass, nylon 6/6, FR-4 laminate, Somaloy 700 3P pressed iron powder with its B-H curve, and LOCTITE AA 326 structural adhesive.
+Added cold-rolled ASTM A1008 sheet, 1075 spring steel, 52100 bearing steel, class 12.9 fastener steel, C36000 brass, nylon 6/6, FR-4 laminate, Somaloy 700 3P pressed iron powder with its B-H curve, LOCTITE AA 326 adhesive and Araldite LY 5052 epoxy.
