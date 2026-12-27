@@ -29,6 +29,7 @@ revisited on every PATCH-level catalog release.
 
 from __future__ import annotations
 
+import re
 from dataclasses import fields
 
 import pytest
@@ -407,6 +408,26 @@ def test_aggregator_confidence_names_aggregator():
                     f"s_source={pv.s_source[:80]!r}"
                 )
     assert not failures, "'aggregator' entries missing aggregator name in s_source:\n" + "\n".join(
+        f"  - {msg}" for msg in failures
+    )
+
+
+#: How a credit reads when an AI's account stood in for the document.
+_READ_THROUGH_AN_AI = re.compile(r"\bAI\b|\bLLM\b|language model|training[- ](data|time)")
+
+
+def test_every_source_was_opened_and_not_read_through_an_ai():
+    """A credit names a document that somebody opened, never an AI's account of it.
+
+    One sheet read "via secondary-AI access" stood behind five values. It prints one of them.
+    """
+    failures = [
+        f"{s_id}.{s_group}.{s_field}: {found.group()!r} in s_source={pv.s_source[:80]!r}"
+        for s_id, m in MATERIALS.items()
+        for s_group, s_field, pv in _iter_propertyvalues(m)
+        if (found := _READ_THROUGH_AN_AI.search(pv.s_source))
+    ]
+    assert not failures, "Open the document itself, or set the value to None:\n" + "\n".join(
         f"  - {msg}" for msg in failures
     )
 

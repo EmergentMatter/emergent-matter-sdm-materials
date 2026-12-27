@@ -12,7 +12,7 @@ Follow [STYLE.md](STYLE.md) at the repo root for all code, comments, tests, and 
 
 Created 2026-05-24 by consolidating the earlier per-repo materials files, including the API surface (aliases, SI accessor, registry) from `emergent-matter-sdm-core/src/software_defined_matter/materials/materials.py`, into one repo.
 
-The motivating use case is a multi-physics optimizer that needs cross-physics queries (e.g., M19 silicon steel's Young's modulus AND saturation flux AND CTE in one place). Keeping the catalog in its own repo decouples it from sdm-core's geometry release cadence.
+The motivating use case is a multi-physics optimizer that needs cross-physics queries (e.g., M19 silicon steel's Young's modulus AND saturation flux AND thermal conductivity in one place). Keeping the catalog in its own repo decouples it from sdm-core's geometry release cadence.
 
 ## Build & Run
 
