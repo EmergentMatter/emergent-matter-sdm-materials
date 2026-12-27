@@ -2,7 +2,7 @@
 
 **This document is auto-generated. Edit the Python catalog files, then regenerate with `uv run python scripts/generate_catalog_doc.py`. Do not hand-edit this file.**
 
-_Last generated: 2026-12-26 18:13 UTC_
+_Last generated: 2026-12-27 07:48 UTC_
 
 ---
 
@@ -627,7 +627,7 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 **Specification:** ISO 898-1 property class 12.9, alloy steel, quenched and tempered
 
-**Category:** `metal` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-25
+**Category:** `metal` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-27
 
 #### Structural
 
@@ -636,9 +636,9 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
 | `youngs_modulus` | 2.070e+11 Pa |  | `datasheet` | Unbrako 'Product Guide', Technical Section, p.124, Table 16 'Physical properties of materials used to manufacture alloy steel SHCS's', re... |
-| `yield_stress` | 1.100e+09 Pa | room temperature; specification minimum on a machined test piece | `standard` | ISO 898-1, property class 12.9, as printed in Bossard's 'Mechanical and physical properties of screws according to ISO 898, part 1' (01-2... |
-| `ultimate_tensile` | 1.220e+09 Pa | room temperature; specification minimum | `standard` | ISO 898-1, property class 12.9, as printed in Bossard's 'Mechanical and physical properties of screws according to ISO 898, part 1' (01-2... |
-| `density` | 7840.0 kg/m^3 |  | `datasheet` | TimkenSteel, 'Practical Data for Metallurgists' (18th Edition, 2017), p.126 'Handy Physical Constants', STEEL CONSTANTS table: Modulus of... |
+| `yield_stress` | 1.100e+09 Pa | room temperature; specification minimum on a machined test piece | `standard` | ISO 898-1:2013, Table 3 'Mechanical and physical properties of bolts, screws and studs', property class 12.9, retrieved 2026-12-27 from t... |
+| `ultimate_tensile` | 1.220e+09 Pa | room temperature; specification minimum | `standard` | ISO 898-1:2013, Table 3 'Mechanical and physical properties of bolts, screws and studs', property class 12.9, retrieved 2026-12-27 from t... |
+| `density` | 7840.0 kg/m^3 |  | `datasheet` | Metallus (formerly TimkenSteel), 'Practical Data for Metallurgists' (19th Edition, (c) 2024 Metallus Inc.), p.126 'Handy Physical Constan... |
 
 ### `aluminum_1350_ec`
 
@@ -1139,7 +1139,7 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 **Specification:** Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, cured for 8 h at 80 C
 
-**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-26
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-27
 
 #### Structural
 
@@ -1147,18 +1147,18 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
-| `youngs_modulus` | 3.100e+09 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
-| `poisson_ratio` | 0.35 | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
-| `ultimate_tensile` | 8.500e+07 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
-| `flexural_strength` | 1.190e+08 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
-| `density` | 1096.0 kg/m^3 | 25 C, the liquid mix | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
+| `youngs_modulus` | 3.100e+09 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `poisson_ratio` | 0.35 | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `ultimate_tensile` | 8.500e+07 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `flexural_strength` | 1.190e+08 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `density` | 1096.0 kg/m^3 | 25 C, the liquid mix | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 
 #### Thermal
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
-| `thermal_expansion` | 7.100e-05 1/K | 20-120 C mean, cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
-| `glass_transition` | 118.0 C | cured for 1 day at 23 C and 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated readers): https://products.huntsman.com/products/... |
+| `thermal_expansion` | 7.100e-05 1/K | 20-120 C mean, cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `glass_transition` | 118.0 C | cured for 1 day at 23 C and 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 
 ### `kapton_hn`
 
@@ -1349,28 +1349,28 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
-| `youngs_modulus` | 3.100e+09 Pa | 23 C, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `poisson_ratio` | 0.37 | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `yield_stress` | 8.200e+07 Pa | 23 C, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `density` | 1140.0 kg/m^3 | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
+| `youngs_modulus` | 3.100e+09 Pa | 23 C, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `poisson_ratio` | 0.37 | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `yield_stress` | 8.200e+07 Pa | 23 C, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `density` | 1140.0 kg/m^3 | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
 
 #### Electromagnetic
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
-| `resistivity_at_20C` | 1.000e+12 Ohm*m | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `dielectric_strength` | 3.200e+07 V/m | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `relative_permittivity` | 3.5 | 1 MHz, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
+| `resistivity_at_20C` | 1.000e+12 Ohm*m | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `dielectric_strength` | 3.200e+07 V/m | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `relative_permittivity` | 3.5 | 1 MHz, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
 
 #### Thermal
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
-| `thermal_conductivity` | 0.24 W/(m*K) | solid | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `specific_heat` | 1680.0 J/(kg*K) | solid | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `thermal_expansion` | 1.000e-04 1/K | along the flow, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `glass_transition` | 70 C | 10 C/min, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
-| `melting_temp` | 262.0 C | 10 C/min | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), retrieved 2026-12-25 from https://quickparts.com/wp-cont... |
+| `thermal_conductivity` | 0.24 W/(m*K) | solid | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `specific_heat` | 1680.0 J/(kg*K) | solid | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `thermal_expansion` | 1.000e-04 1/K | along the flow, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `glass_transition` | 70 C | 10 C/min, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `melting_temp` | 262.0 C | 10 C/min | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
 
 ### `peek_unfilled`
 

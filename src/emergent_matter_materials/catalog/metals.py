@@ -286,11 +286,11 @@ _CDA_C36000 = (
     "database, 'Physical Properties' table, retrieved 2026-12-25 from "
     "https://alloys.copper.org/alloy/C36000"
 )
-_ISO_898_1_BOSSARD = (
-    "ISO 898-1, property class 12.9, as printed in Bossard's 'Mechanical and physical "
-    "properties of screws according to ISO 898, part 1' (01-2025), retrieved 2026-12-25 from "
-    "https://assets.eu.ctfassets.net/0vp0u5uh75zd/1VPwGxSRcAQdDRArMtTqeY/"
-    "8fe01cf6ef692e134b45f895fb69fe97/012_016_Screws_property_class46_Fastening_EN_01_2025.pdf"
+_ISO_898_1 = (
+    "ISO 898-1:2013, Table 3 'Mechanical and physical properties of bolts, screws and studs', "
+    "property class 12.9, retrieved 2026-12-27 from the text of the standard at "
+    "https://standards.iteh.ai/catalog/standards/iso/3f0eaf9a-816b-4af7-8947-0bf298edf1ec/"
+    "iso-898-1-2013"
 )
 _UNBRAKO_GUIDE = (
     "Unbrako 'Product Guide', Technical Section, p.124, Table 16 'Physical properties of "
@@ -339,6 +339,12 @@ _TIMKEN_PRACTICAL_DATA_18 = (
     "from https://22178764.fs1.hubspotusercontent-na1.net/hubfs/"
     "22178764/Sullivansteelservice_May2023/PDF/Practical-Data-For-"
     "Metallurgists-TimkenSteel_20170126.pdf"
+)
+_METALLUS_PRACTICAL_DATA_19 = (
+    "Metallus (formerly TimkenSteel), 'Practical Data for Metallurgists' (19th Edition, (c) 2024 "
+    "Metallus Inc.), p.126 'Handy Physical Constants', retrieved 2026-12-27 from "
+    "https://metallus.com/wp-content/uploads/2024/01/"
+    "Practical-Data-Guide-For-Metallurgists-Metallus-2024-1.pdf"
 )
 
 # ── Pure-Cu primary sources added in v0.6.0 ─────────────────────────────────
@@ -2370,7 +2376,7 @@ alloy_steel_class_12_9 = Material(
     s_category="metal",
     s_specification="ISO 898-1 property class 12.9, alloy steel, quenched and tempered",
     s_catalog_version="1.1.1",
-    s_last_reviewed="2026-12-25",
+    s_last_reviewed="2026-12-27",
     structural=Structural(
         youngs_modulus=_PV(
             d_value=207e9,
@@ -2382,7 +2388,7 @@ alloy_steel_class_12_9 = Material(
         yield_stress=_PV(
             d_value=1100e6,
             s_units="Pa",
-            s_source=_ISO_898_1_BOSSARD
+            s_source=_ISO_898_1
             + " -- No. 3, Stress at 0.2 % non-proportional elongation Rp0.2, min. = 1100 MPa",
             s_condition="room temperature; specification minimum on a machined test piece",
             s_confidence="standard",
@@ -2391,14 +2397,14 @@ alloy_steel_class_12_9 = Material(
         ultimate_tensile=_PV(
             d_value=1220e6,
             s_units="Pa",
-            s_source=_ISO_898_1_BOSSARD + " -- No. 1, Tensile strength Rm, min. = 1220 MPa",
+            s_source=_ISO_898_1 + " -- No. 1, Tensile strength Rm, min. = 1220 MPa",
             s_condition="room temperature; specification minimum",
             s_confidence="standard",
         ),
         density=_PV(
             d_value=7840.0,
             s_units="kg/m^3",
-            s_source=_TIMKEN_PRACTICAL_DATA_18
+            s_source=_METALLUS_PRACTICAL_DATA_19
             + " -- Densities, Carbon & Low-Alloy Steels = 0.283 lbm/in^3 = 7.84 g/cm^3",
             s_confidence="datasheet",
             s_notes="For the family of steels: neither ISO 898-1 nor the screw maker names one.",

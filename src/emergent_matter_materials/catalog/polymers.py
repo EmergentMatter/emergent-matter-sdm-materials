@@ -765,8 +765,9 @@ nylon12_sls = Material(
 # ── Unfilled nylon 6/6 ─────────────────────────────────────────────────────
 
 _CELANESE_ZYTEL_101L = (
-    "Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03), "
-    "retrieved 2026-12-25 from https://quickparts.com/wp-content/uploads/2023/04/"
+    "Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the "
+    "Celanese Materials Database), retrieved 2026-12-25 from "
+    "https://quickparts.com/wp-content/uploads/2023/04/"
     "zytel%C2%AE-101l-nc010-gb.pdf"
 )
 
@@ -1939,11 +1940,12 @@ stycast_2850ft = Material(
 # ── Araldite LY 5052 / Aradur 5052 epoxy ───────────────────────────────────
 
 _HUNTSMAN_LY_5052 = (
-    "Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet; product page (closed to automated "
-    "readers): https://products.huntsman.com/products/araldite-ly-5052-aradur-5052-evpimhyg. Read "
-    "in the issue of 03/07/2007, retrieved 2026-12-26 from "
-    "https://www.conro.com/downloads/Manuals/ARALDITE-LY-5052-1KG-TDS.pdf. The US issue of 06/2015 "
-    "has the same values in kpsi and F"
+    "Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman "
+    "Corporation), retrieved 2026-12-27 from https://www.generaladhesivos.com/"
+    "proveedor-pegamento/1011hoja-tecnica-Araldite%20LY%205052_Aradur%205052.pdf. The issues of "
+    "03/2004 and 07/2007 have the same values, and so has the US issue of 06/2015, in kpsi and F. "
+    "The maker's product page is closed to automated readers: "
+    "https://products.huntsman.com/products/araldite-ly-5052-aradur-5052-evpimhyg"
 )
 _BAKED_LY_5052 = "cured for 8 h at 80 C"
 
@@ -1955,7 +1957,7 @@ araldite_ly_5052 = Material(
         "Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, " + _BAKED_LY_5052
     ),
     s_catalog_version="1.1.1",
-    s_last_reviewed="2026-12-26",
+    s_last_reviewed="2026-12-27",
     structural=Structural(
         youngs_modulus=_PV(
             d_value=3.1e9,
@@ -2014,14 +2016,14 @@ araldite_ly_5052 = Material(
             d_value=71e-6,
             s_units="1/K",
             s_source=_HUNTSMAN_LY_5052
-            + " -- Coefficient of linear thermal expansion = 71 x 10^-6/K (DIN 53 752)",
+            + " -- Coefficient of linear thermal expansion = 71 x 10^-6/K (ISO 11359-2)",
             s_condition="20-120 C mean, " + _BAKED_LY_5052,
             s_confidence="datasheet",
         ),
         glass_transition=_PV(
             d_value=118.0,
             s_units="C",
-            s_source=_HUNTSMAN_LY_5052 + " -- T_G = 114 - 122 C (IEC 1006, DSC, 10 K/min)",
+            s_source=_HUNTSMAN_LY_5052 + " -- T_G = 114 - 122 C (ISO 11357-2, DSC, 10 K/min)",
             s_condition="cured for 1 day at 23 C and 8 h at 80 C",
             s_confidence="datasheet",
             s_notes=(
