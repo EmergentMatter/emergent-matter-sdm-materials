@@ -86,12 +86,13 @@ PRINTED = {
     },
     "araldite_ly_5052": {
         "rho": 138 / (100 / 1.17e3 + 38 / 0.94e3),
+        # Of a printed range the middle, but its lower end where a design has to stay under it.
         "E": (3000 + 3200) / 2 * MPA,
         "nu": 0.35,
-        "UTS": (84 + 86) / 2 * MPA,
-        "sigma_flex": (116 + 122) / 2 * MPA,
+        "UTS": 84 * MPA,
+        "sigma_flex": 116 * MPA,
         "CTE": 71e-6,
-        "T_g": (114 + 122) / 2,
+        "T_g": 114,
     },
     "loctite_aa_326": {
         "rho": 1.05e3,

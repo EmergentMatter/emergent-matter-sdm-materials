@@ -1978,24 +1978,24 @@ araldite_ly_5052 = Material(
             s_confidence="datasheet",
         ),
         ultimate_tensile=_PV(
-            d_value=85e6,
+            d_value=84e6,
             s_units="Pa",
             s_source=_HUNTSMAN_LY_5052 + " -- Tensile strength = 84 - 86 MPa (ISO 527)",
             s_condition=_BAKED_LY_5052,
             s_confidence="datasheet",
             s_notes=(
-                "The middle of the range, and the highest stress: it breaks a little later, at 80 "
-                "to 84 MPa. Of the resin itself. The sheet has no strength for a joint between "
-                "metals."
+                "The lower end of the range, since a design has to stay under it, and the highest "
+                "stress: it breaks a little later, at 80 to 84 MPa. Of the resin itself. The sheet "
+                "has no strength for a joint between metals."
             ),
         ),
         flexural_strength=_PV(
-            d_value=119e6,
+            d_value=116e6,
             s_units="Pa",
             s_source=_HUNTSMAN_LY_5052 + " -- Flexural strength = 116 - 122 MPa (ISO 178)",
             s_condition=_BAKED_LY_5052,
             s_confidence="datasheet",
-            s_notes="The middle of the range.",
+            s_notes="The lower end of the range, since a design has to stay under it.",
         ),
         density=_PV(
             d_value=1096.0,
@@ -2021,14 +2021,14 @@ araldite_ly_5052 = Material(
             s_confidence="datasheet",
         ),
         glass_transition=_PV(
-            d_value=118.0,
+            d_value=114.0,
             s_units="C",
             s_source=_HUNTSMAN_LY_5052 + " -- T_G = 114 - 122 C (ISO 11357-2, DSC, 10 K/min)",
             s_condition="cured for 1 day at 23 C and 8 h at 80 C",
             s_confidence="datasheet",
             s_notes=(
-                "The middle of the range. 120 to 134 C when the second step is 4 h at 100 C, and "
-                "52 to 55 C after 2 days at 25 C alone."
+                "The lower end of the range, since a design has to stay under it. 120 to 134 C "
+                "when the second step is 4 h at 100 C, and 52 to 55 C after 2 days at 25 C alone."
             ),
         ),
     ),

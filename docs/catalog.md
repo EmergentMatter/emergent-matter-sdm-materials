@@ -2,7 +2,7 @@
 
 **This document is auto-generated. Edit the Python catalog files, then regenerate with `uv run python scripts/generate_catalog_doc.py`. Do not hand-edit this file.**
 
-_Last generated: 2026-12-27 07:48 UTC_
+_Last generated: 2026-12-28 15:48 UTC_
 
 ---
 
@@ -1143,14 +1143,14 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 #### Structural
 
-**Strength basis:** `ultimate_tensile` &nbsp;·&nbsp; 85.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+**Strength basis:** `ultimate_tensile` &nbsp;·&nbsp; 84.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
 | `youngs_modulus` | 3.100e+09 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 | `poisson_ratio` | 0.35 | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
-| `ultimate_tensile` | 8.500e+07 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
-| `flexural_strength` | 1.190e+08 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `ultimate_tensile` | 8.400e+07 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `flexural_strength` | 1.160e+08 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 | `density` | 1096.0 kg/m^3 | 25 C, the liquid mix | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 
 #### Thermal
@@ -1158,7 +1158,7 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
 | `thermal_expansion` | 7.100e-05 1/K | 20-120 C mean, cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
-| `glass_transition` | 118.0 C | cured for 1 day at 23 C and 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `glass_transition` | 114.0 C | cured for 1 day at 23 C and 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 
 ### `kapton_hn`
 
