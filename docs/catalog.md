@@ -2,7 +2,7 @@
 
 **This document is auto-generated. Edit the Python catalog files, then regenerate with `uv run python scripts/generate_catalog_doc.py`. Do not hand-edit this file.**
 
-_Last generated: 2026-12-30 07:39 UTC_
+_Last generated: 2026-12-30 07:42 UTC_
 
 ---
 
@@ -10,15 +10,15 @@ _Last generated: 2026-12-30 07:39 UTC_
 
 **Catalog version:** `1.1.1` &nbsp;·&nbsp; **Package version:** `1.1.1`
 
-**47 materials** &nbsp;·&nbsp; **498 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
+**47 materials** &nbsp;·&nbsp; **495 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
 
 **Confidence breakdown:**
 
 | `s_confidence` | Count | Share |
 |---|---:|---:|
 | `measured` | 8 | 1.6% |
-| `datasheet` | 354 | 71.1% |
-| `standard` | 136 | 27.3% |
+| `datasheet` | 351 | 70.9% |
+| `standard` | 136 | 27.5% |
 
 **By category:**
 
@@ -1139,7 +1139,7 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 **Specification:** Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, cured for 8 h at 80 C
 
-**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-27
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-30
 
 #### Structural
 
@@ -1147,11 +1147,10 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
-| `youngs_modulus` | 3.100e+09 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `youngs_modulus` | 3.000e+09 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 | `poisson_ratio` | 0.35 | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 | `ultimate_tensile` | 8.400e+07 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 | `flexural_strength` | 1.160e+08 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
-| `density` | 1096.0 kg/m^3 | 25 C, the liquid mix | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
 
 #### Thermal
 
@@ -1202,7 +1201,7 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 **Specification:** Henkel LOCTITE AA 326 (LOCTITE 326), one-component anaerobic polyurethane methacrylate, with Activator 7649; recommended gap 0.1 mm, 0.5 mm at most
 
-**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-26
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-30
 
 #### Structural
 
@@ -1211,7 +1210,6 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
 | `youngs_modulus` | 3.000e+08 Pa | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
-| `density` | 1050.0 kg/m^3 | 23 C, uncured | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
 
 #### Electromagnetic
 
@@ -1341,17 +1339,17 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 **Specification:** Celanese Zytel 101L NC010, lubricated PA66, ISO 16396-PA66,,M1G1NR,S14-030
 
-**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-25
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-30
 
 #### Structural
 
-**Strength basis:** `yield_stress` &nbsp;·&nbsp; 82.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+**Strength basis:** `yield_stress` &nbsp;·&nbsp; 55.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
-| `youngs_modulus` | 3.100e+09 Pa | 23 C, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
-| `poisson_ratio` | 0.37 | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
-| `yield_stress` | 8.200e+07 Pa | 23 C, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `youngs_modulus` | 1.400e+09 Pa | 23 C, conditioned | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `poisson_ratio` | 0.43 | conditioned | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `yield_stress` | 5.500e+07 Pa | 23 C, conditioned | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
 | `density` | 1140.0 kg/m^3 | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
 
 #### Electromagnetic
@@ -1784,7 +1782,7 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 **Specification:** Höganäs Somaloy 700 3P (7.57): 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C
 
-**Category:** `soft_magnetic` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-26
+**Category:** `soft_magnetic` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-30
 
 #### Structural
 
@@ -1806,7 +1804,6 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 |---|---|---|---|---|
 | `resistivity_at_20C` | 2.000e-04 Ohm*m | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; ring of 55 mm outside, 45 mm inside, 5 mm high; the sheet names no temperature | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
 | `relative_permeability` | 850.0 | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
-| `saturation_flux` | 2.113 T | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; polarization at 304777 A/m | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
 | `coercivity` | 217.0 A/m | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
 | `core_loss` | 10 W/kg | B_ref=1.5 T, f_ref=50 Hz; 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; ring of 55 mm outside, 45 mm inside, 5 mm high | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
 

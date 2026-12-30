@@ -777,35 +777,39 @@ nylon66_unfilled = Material(
     s_category="polymer",
     s_specification="Celanese Zytel 101L NC010, lubricated PA66, ISO 16396-PA66,,M1G1NR,S14-030",
     s_catalog_version="1.1.1",
-    s_last_reviewed="2026-12-25",
+    s_last_reviewed="2026-12-30",
     structural=Structural(
         youngs_modulus=_PV(
-            d_value=3.1e9,
+            d_value=1.4e9,
             s_units="Pa",
-            s_source=_CELANESE_ZYTEL_101L + " -- Tensile Modulus = 3100 MPa dry (ISO 527-1/-2)",
-            s_condition="23 C, dry as moulded",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Tensile Modulus, dry/cond. = 3100 / 1400 MPa (ISO 527-1/-2)",
+            s_condition="23 C, conditioned",
             s_confidence="datasheet",
             s_notes=(
-                "1400 MPa conditioned. Nylon 6/6 takes up water from room air, so a part in "
+                "3100 MPa dry as moulded. Nylon 6/6 takes up water from room air, so a part in "
                 "service sits nearer the conditioned value."
             ),
         ),
         poisson_ratio=_PV(
-            d_value=0.37,
+            d_value=0.43,
             s_units="",
-            s_source=_CELANESE_ZYTEL_101L + " -- Poisson's ratio = 0.37 dry",
-            s_condition="dry as moulded",
+            s_source=_CELANESE_ZYTEL_101L + " -- Poisson's ratio, dry/cond. = 0.37 / 0.43",
+            s_condition="conditioned",
             s_confidence="datasheet",
-            s_notes="0.43 conditioned.",
+            s_notes="0.37 dry as moulded.",
         ),
         yield_stress=_PV(
-            d_value=82e6,
+            d_value=55e6,
             s_units="Pa",
             s_source=_CELANESE_ZYTEL_101L
-            + " -- Yield stress, 50 mm/min = 82 MPa dry (ISO 527-1/-2)",
-            s_condition="23 C, dry as moulded",
+            + " -- Yield stress, 50 mm/min, dry/cond. = 82 / 55 MPa (ISO 527-1/-2)",
+            s_condition="23 C, conditioned",
             s_confidence="datasheet",
-            s_notes="55 MPa conditioned.",
+            s_notes=(
+                "82 MPa dry as moulded. resolve_design_strength() hands the stored value out, so "
+                "it is the one for a part in room air."
+            ),
         ),
         density=_PV(
             d_value=1140.0,
@@ -1957,17 +1961,20 @@ araldite_ly_5052 = Material(
         "Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, " + _BAKED_LY_5052
     ),
     s_catalog_version="1.1.1",
-    s_last_reviewed="2026-12-27",
+    s_last_reviewed="2026-12-30",
     structural=Structural(
         youngs_modulus=_PV(
-            d_value=3.1e9,
+            d_value=3.0e9,
             s_units="Pa",
             s_source=_HUNTSMAN_LY_5052 + " -- Tensile modulus = 3000 - 3200 MPa (ISO 527)",
             s_condition=_BAKED_LY_5052,
             s_confidence="datasheet",
             s_notes=(
-                "The middle of the range. 3450 to 3650 MPa when cured for 15 h at 50 C. The sheet "
-                "has no modulus for a warm resin."
+                "The lower end of the range. 3450 to 3650 MPa when cured for 15 h at 50 C. The "
+                "sheet has no modulus for a warm resin. Nor has it a density for the cured one, so "
+                "none is stored: it prints 1.17 g/cm^3 for the liquid resin and 0.94 for the "
+                "hardener at 25 C (ISO 1675), which makes 1.096 for the liquid mix if their "
+                "volumes add up (inferred). A resin shrinks as it cures."
             ),
         ),
         poisson_ratio=_PV(
@@ -1997,19 +2004,7 @@ araldite_ly_5052 = Material(
             s_confidence="datasheet",
             s_notes="The lower end of the range, since a design has to stay under it.",
         ),
-        density=_PV(
-            d_value=1096.0,
-            s_units="kg/m^3",
-            s_source=_HUNTSMAN_LY_5052
-            + " -- Density at 25 C = 1.17 g/cm^3 for the resin and 0.94 for the hardener "
-            "(ISO 1675); 138 / (100/1.17 + 38/0.94) = 1.096",
-            s_condition="25 C, the liquid mix",
-            s_confidence="datasheet",
-            s_notes=(
-                "The sheet has none for the cured resin. A resin shrinks as it cures, so expect a "
-                "little more (inferred)."
-            ),
-        ),
+        # density stays out: get() would hand the liquid mix's out for the cured resin.
     ),
     thermal=Thermal(
         thermal_expansion=_PV(
@@ -2052,7 +2047,7 @@ loctite_aa_326 = Material(
         "with Activator 7649; recommended gap 0.1 mm, 0.5 mm at most"
     ),
     s_catalog_version="1.1.1",
-    s_last_reviewed="2026-12-26",
+    s_last_reviewed="2026-12-30",
     structural=Structural(
         youngs_modulus=_PV(
             d_value=300e6,
@@ -2066,19 +2061,13 @@ loctite_aa_326 = Material(
                 "shear (ISO 4587), after 24 h at 23 C with the activator on one side. Heat "
                 "weakens it: the sheet's curve of lap shear strength, read by eye, has about 88 % "
                 "left at 50 C, 52 % at 80 C and 35 % at 100 C. The cured adhesive itself breaks "
-                "at 34 N/mm^2, stretched by 135 % (ISO 527)."
+                "at 34 N/mm^2, stretched by 135 % (ISO 527). The sheet has a specific gravity "
+                "for the uncured adhesive alone, 1.05 at 23 C, so no density is stored."
             ),
         ),
         # ultimate_tensile stays out: the adhesive itself holds more than a joint does, and
         # resolve_design_strength() would hand its 34 N/mm^2 out as the allowable.
-        density=_PV(
-            d_value=1050.0,
-            s_units="kg/m^3",
-            s_source=_HENKEL_AA_326 + " -- Specific Gravity @ 23 C = 1.05",
-            s_condition="23 C, uncured",
-            s_confidence="datasheet",
-            s_notes="The sheet has no density for the cured adhesive.",
-        ),
+        # density stays out: get() would hand the uncured one out for the cured adhesive.
     ),
     electromagnetic=Electromagnetic(
         resistivity_at_20C=_PV(

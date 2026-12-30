@@ -2,8 +2,8 @@
 fastener steel, free-cutting brass, nylon 6/6, FR-4, pressed iron powder, an adhesive and an epoxy.
 
 The table holds every stored value as the number that its source prints, times the conversion to
-SI, or as the middle of the range that it prints, read from the documents named in ``s_source`` on
-the day named there.
+SI, read from the documents named in ``s_source`` on the day named there. Of a printed range that is
+its lower end.
 """
 
 from __future__ import annotations
@@ -47,9 +47,9 @@ PRINTED = {
     },
     "nylon66_unfilled": {
         "rho": 1140.0,
-        "E": 3100 * MPA,
-        "nu": 0.37,
-        "sigma_y": 82 * MPA,
+        "E": 1400 * MPA,
+        "nu": 0.43,
+        "sigma_y": 55 * MPA,
         "resistivity": 1e12,
         "epsilon_r": 3.5,
         "E_dielectric": 32e6,
@@ -78,16 +78,13 @@ PRINTED = {
         "sigma_c": 550 * MPA,
         "resistivity": 200e-6,
         "mu_r": 850.0,
-        "B_sat": 2.113,
         "H_c": 217.0,
         "core_loss": 10.0,
         "k_thermal": 25.0,
         "CTE": 11e-6,
     },
     "araldite_ly_5052": {
-        "rho": 138 / (100 / 1.17e3 + 38 / 0.94e3),
-        # Of a printed range the middle, but its lower end where a design has to stay under it.
-        "E": (3000 + 3200) / 2 * MPA,
+        "E": 3000 * MPA,
         "nu": 0.35,
         "UTS": 84 * MPA,
         "sigma_flex": 116 * MPA,
@@ -95,7 +92,6 @@ PRINTED = {
         "T_g": 114,
     },
     "loctite_aa_326": {
-        "rho": 1.05e3,
         "E": 300 * MPA,
         "resistivity": 2e13 * 1e-2,
         "epsilon_r": 5.6,
@@ -186,7 +182,34 @@ def test_adhesive_names_what_a_joint_holds():
     assert "15.2 N/mm^2 in lap shear" in notes
 
 
-def test_dry_values_of_nylon_name_the_conditioned_ones():
+def test_nylon_is_stored_as_a_part_in_room_air_and_names_its_dry_values():
     structural = get_material("nylon66_unfilled").structural
-    assert "1400 MPa conditioned" in structural.youngs_modulus.s_notes
-    assert "55 MPa conditioned" in structural.yield_stress.s_notes
+    for value, dry in (
+        (structural.youngs_modulus, "3100 MPa dry"),
+        (structural.poisson_ratio, "0.37 dry"),
+        (structural.yield_stress, "82 MPa dry"),
+    ):
+        assert "conditioned" in value.s_condition
+        assert dry in value.s_notes
+
+
+@pytest.mark.parametrize(
+    ("s_id", "s_property", "s_kept"),
+    [
+        ("araldite_ly_5052", "rho", "1.096 for the liquid mix"),
+        ("loctite_aa_326", "rho", "uncured adhesive alone, 1.05"),
+        ("somaloy_700_3p", "B_sat", "polarization mu_0 M of 2.113 T"),
+    ],
+    ids=["epoxy-density", "adhesive-density", "powder-saturation"],
+)
+def test_what_a_sheet_prints_of_another_state_stays_in_the_notes(s_id, s_property, s_kept):
+    """Neither a liquid's density nor a curve's last row is what the property asks for."""
+    with pytest.raises(ValueError, match="is None"):
+        get(s_id, s_property)
+    material = get_material(s_id)
+    notes = (material.structural.youngs_modulus.s_notes or "") + (
+        material.electromagnetic.bh_curve.s_notes
+        if material.electromagnetic and material.electromagnetic.bh_curve
+        else ""
+    )
+    assert s_kept in notes

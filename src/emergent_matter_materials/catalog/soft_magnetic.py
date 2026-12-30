@@ -1739,8 +1739,7 @@ metglas_2605sa1 = Material(
             ),
             s_confidence="datasheet",
             s_notes=(
-                "Amorphous Fe-B-Si ribbons have intrinsic resistivity ~10x "
-                "higher than crystalline Fe-3Si (M19 at 48 micro-Ohm-cm): "
+                "2.6 times the 50 micro-Ohm-cm of crystalline Fe-3Si (M19): "
                 "the absence of long-range crystallographic order disrupts "
                 "electron mean free path. Combined with the 25 micrometer "
                 "ribbon thickness (vs 350 micrometer for M19 lamination), "
@@ -2047,7 +2046,7 @@ vitroperm_500f = Material(
             s_notes=(
                 "Nanocrystalline VITROPERM has resistivity ~115 micro-Ohm-cm: "
                 "slightly lower than Metglas 2605SA1 amorphous (130 micro-Ohm-cm) "
-                "but still ~2-3x higher than crystalline Fe-3Si (48 micro-Ohm-cm) "
+                "but still ~2-3x higher than crystalline Fe-3Si (50 micro-Ohm-cm) "
                 "and >10x higher than pure Fe (10 micro-Ohm-cm). Combined with "
                 "the 16-18 micrometer ribbon thickness (twice as thin as Metglas), "
                 "this drives the order-of-magnitude reduction in eddy-current "
@@ -2423,7 +2422,7 @@ somaloy_700_3p = Material(
     s_category="soft_magnetic",
     s_specification="Höganäs Somaloy 700 3P (7.57): " + _PRESSED_3P,
     s_catalog_version="1.1.1",
-    s_last_reviewed="2026-12-26",
+    s_last_reviewed="2026-12-30",
     structural=Structural(
         youngs_modulus=_PV(
             d_value=190e9,
@@ -2515,15 +2514,7 @@ somaloy_700_3p = Material(
             s_confidence="datasheet",
             s_notes="The peak. Use bh_curve at an operating point.",
         ),
-        saturation_flux=_PV(
-            d_value=2.113,
-            s_units="T",
-            s_source=_HOGANAS_SOMALOY_700_3P
-            + " -- magnetising curve, last row: H = 304777 A/m, mu_0 M = 2.113 T, B = 2.50 T",
-            s_condition=_PRESSED_3P + "; polarization at 304777 A/m",
-            s_confidence="datasheet",
-            s_notes="The highest polarization that the sheet has. It names no saturation value.",
-        ),
+        # saturation_flux stays out: the sheet names none, and its curve ends still rising.
         coercivity=_PV(
             d_value=217.0,
             s_units="A/m",
@@ -2601,7 +2592,9 @@ somaloy_700_3p = Material(
             s_confidence="datasheet",
             s_notes=(
                 "The sheet's table as printed, column B. One curve serves every direction: pressed "
-                "powder has no rolling direction (inferred, the sheet doesn't say so)."
+                "powder has no rolling direction (inferred, the sheet doesn't say so). The last "
+                "row, at 304777 A/m, has a polarization mu_0 M of 2.113 T beside its B of 2.50 T, "
+                "the highest that the sheet has. It names no saturation value."
             ),
         ),
     ),
