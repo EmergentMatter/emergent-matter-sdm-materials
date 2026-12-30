@@ -12,7 +12,7 @@ Follow [STYLE.md](STYLE.md) at the repo root for all code, comments, tests, and 
 
 Created 2026-05-24 by consolidating the earlier per-repo materials files, including the API surface (aliases, SI accessor, registry) from `emergent-matter-sdm-core/src/software_defined_matter/materials/materials.py`, into one repo.
 
-The motivating use case is a multi-physics optimizer that needs cross-physics queries (e.g., M19 silicon steel's Young's modulus AND saturation flux AND CTE in one place). Keeping the catalog in its own repo decouples it from sdm-core's geometry release cadence.
+The motivating use case is a multi-physics optimizer that needs cross-physics queries (e.g., M19 silicon steel's Young's modulus AND saturation flux AND thermal conductivity in one place). Keeping the catalog in its own repo decouples it from sdm-core's geometry release cadence.
 
 ## Build & Run
 
@@ -44,6 +44,11 @@ lets an unsourced row ship.
 A downstream entry built on a catalog material uses `derive_material`
 (`derivation.py`), never a copy: inherited values stay the base's objects,
 each override carries a reason, and the derived entry always gets a new id.
+
+How a material is drawn (`looks.py`) is kept apart from `Material`, in a table
+by name: no solver reads it, a name may have a look before it has a catalog
+entry, and hardly any look is measured. The table here holds measured colors
+only, so the Tier 1 rule stands; a downstream catalog adds chosen looks.
 
 ## Naming conventions
 

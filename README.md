@@ -178,6 +178,32 @@ An override targets a scalar slot (`"thermal.thermal_conductivity"`), the flow c
 
 `Material.derivation` records the base id, catalog version, and fingerprint, every override, and the base's own derivation when deriving from a derived entry, so `b_is_overridden(path)` answers across the whole chain.
 
+## How a material looks
+
+A viewer that draws a part as what it is made of, or a film of it, asks for the material's look: its color, whether it is a metal, and, where someone has given them, a gloss and a finish. No solver reads a look, so it is no property of `Material` but an entry in a table of its own, by name:
+
+```python
+from emergent_matter_materials import Look, get_look, register_look
+
+get_look("Cu").color  # (0.971, 0.61, 0.452), linear sRGB: a copper ingot's measured reflectance
+get_look("steel_1018")  # None: nothing measured is known, so draw it as you like
+
+register_look(  # a downstream catalog adds its own, also for a name that is no material here
+    "steel_1018",
+    Look(
+        color=(0.575, 0.567, 0.563),
+        b_metal=True,
+        s_source="<measurement of iron>",
+        s_confidence="derived",
+        d_roughness=0.36,
+        s_finish="rolled",
+        s_chosen="iron stands in for the steel; gloss and finish are bar stock's, by eye",
+    ),
+)
+```
+
+The table here holds measured colors alone. A look may also hold values that somebody chose, and must then say so in `s_chosen`.
+
 ## Tier 1 only: bad data is worse than no data
 
 Since v0.2.0 the catalog accepts **only primary sources**:

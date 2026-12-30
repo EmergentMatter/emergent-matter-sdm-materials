@@ -50,6 +50,7 @@ from emergent_matter_materials.derivation import (
 )
 from emergent_matter_materials.electromagnetic import Electromagnetic
 from emergent_matter_materials.flow_curve import FlowCurve, FlowPoint
+from emergent_matter_materials.looks import LOOKS, Look, get_look, register_look
 from emergent_matter_materials.manufacturing import Manufacturing, ProcessFit
 
 # ── Composite type
@@ -83,6 +84,8 @@ del _load_catalog
 
 
 __all__ = [
+    # How a material is drawn
+    "LOOKS",
     # Accessors
     "MATERIALS",
     "STRENGTH_BASES",
@@ -101,6 +104,7 @@ __all__ = [
     "FieldOverride",
     "FlowCurve",
     "FlowPoint",
+    "Look",
     "Manufacturing",
     # Composite
     "Material",
@@ -127,6 +131,7 @@ __all__ = [
     # Helpers
     "expected_units_for",
     "get",
+    "get_look",
     "get_material",
     "get_structural_strength",
     "get_with_metadata",
@@ -135,5 +140,6 @@ __all__ = [
     "list_properties",
     "material_fingerprint",
     "material_summary",
+    "register_look",
     "register_material",
 ]
