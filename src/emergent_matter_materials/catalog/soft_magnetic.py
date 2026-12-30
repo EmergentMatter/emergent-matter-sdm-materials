@@ -11,7 +11,7 @@ Five materials survive the filter:
 | hiperco_50                | full structural + EM + thermal | Carpenter E200  |
 | m270_35a_silicon_steel    | only core_loss               | EN 10106 standard |
 | m19_silicon_steel         | core_loss + thermal_k          | Cleveland-Cliffs |
-|                           |                              | DI-MAX 2023 PDF + |
+|                           |                              | DI-MAX 2026 PDF + |
 |                           |                              | NREL IJHMT 2018  |
 | metglas_2605sa1           | B_sat + core_loss + density + | Metglas/Hitachi  |
 |                           | E + Curie + max_op + CTE +    | "Amorphous Alloys|
@@ -81,8 +81,14 @@ bulletin; Metglas DC mu_max and scalar H_c confirmed published as
 BH-loop graphs only; VITROPERM E, sigma_y, UTS, fatigue, k, c_p
 confirmed product-page-only or unpublished per v0.2.8 notes.
 
-Other M19 properties have since been sourced; only
-structural.yield_stress remains unpopulated pending a primary source.
+Other M19 properties have since been sourced. These remain unpopulated
+pending a primary source:
+- m19_silicon_steel: structural.yield_stress, thermal.thermal_expansion,
+  thermal.max_operating_temp. Cleveland-Cliffs prints no thermal
+  expansion for DI-MAX and no service temperature for its C-5 coating.
+- m270_35a_silicon_steel: thermal.thermal_expansion. The product data of
+  SIJ Acroni, Cogent, thyssenkrupp, ArcelorMittal, Aperam and Waelzholz
+  print none.
 
 Deleted in v0.2.0, and still awaiting a Tier-1 source:
 - mnzn_ferrite: Ferroxcube/TDK 3C95 PDF NOT pulled; all values were
@@ -254,18 +260,11 @@ _HIPERCO_SHEET = (
     "Resources/Datasheets/Hiperco_50_Alloy_(E200).pdf"
 )
 
-_CLEVELAND_CLIFFS_DIMAX_2023 = (
-    "Cleveland-Cliffs, 'DI-MAX Non-Oriented Electrical Steels Product Data,' "
-    "June 2023 (© 2023 Cleveland-Cliffs Inc.), Table 5: Fully Processed "
-    "Electrical Steels: Maximum Core Losses at 60 Hz, M19 29 gauge / "
-    "0.014 in row. Retrieved 2026-05-24 via secondary-AI access "
-    "(Cleveland-Cliffs direct URL returns HTTP 403 to automated fetchers; "
-    "the document is reachable via the Cleveland-Cliffs technical "
-    "literature portal). The same value is independently corroborated by "
-    "the AK Steel DI-MAX M-19 verbatim text mirror at "
-    "lookpolymers.com/polymer_AK-Steel-DI-MAX-M-19-Nonoriented-Electrical-Steel.php "
-    "and by the transformer-strip.com M19 aggregation, both citing "
-    "ASTM A677 grade 36F155"
+_CLEVELAND_CLIFFS_DIMAX_2026 = (
+    "Cleveland-Cliffs, 'DI-MAX Non-Oriented Electrical Steels' product data, April 2026 "
+    "(©2026 Cleveland-Cliffs Inc.), retrieved 2026-12-27 from "
+    "https://www.clevelandcliffs.com/_assets/_44232ebbf32f67660c1d6a1104d40206/"
+    "clevelandcliffs/db/1190/10494/file/CLF_ProductData_DiMaxM15M47_042026.pdf"
 )
 
 _NREL_IJHMT_LAMINATION_STACK = (
@@ -402,10 +401,8 @@ _VAC_VITROPERM_550_HF_DATASHEET = (
 
 # ── M19 silicon steel 29 ga fully-processed ───────────────────────────────
 #
-# v0.2.1 restored: core_loss verified against Cleveland-Cliffs DI-MAX
-# June 2023 PDF + AK Steel DI-MAX M-19 verbatim mirror; thermal_conductivity
-# verified against NREL/IJHMT 2018 measured lamination-stack paper.
-# Other M19 properties remain unverified at Tier 1.
+# core_loss is the maker's limit (Cleveland-Cliffs DI-MAX product data);
+# thermal_conductivity is NREL's measurement on a lamination stack.
 
 m19_silicon_steel = Material(
     s_id="m19_silicon_steel",
@@ -417,7 +414,7 @@ m19_silicon_steel = Material(
         "C-5 surface insulation, fully-processed"
     ),
     s_catalog_version=_S_CATALOG_VERSION,
-    s_last_reviewed=_S_LAST_REVIEWED,
+    s_last_reviewed="2026-12-27",
     structural=Structural(
         youngs_modulus=_PV(
             d_value=197e9,
@@ -516,8 +513,9 @@ m19_silicon_steel = Material(
         core_loss=_PV(
             d_value=3.42,
             s_units="W/kg",
-            s_source=_CLEVELAND_CLIFFS_DIMAX_2023
-            + " -- value 1.55 W/lb max = 3.42 W/kg max at 1.5 T / 60 Hz",
+            s_source=_CLEVELAND_CLIFFS_DIMAX_2026
+            + " -- Table 5, core loss limits for fully processed material at 60 Hz (ASTM A677): "
+            "DI-MAX M-19 at 15 kG, 0.014 in (29 gauge) = 1.55 W/lb = 3.42 W/kg",
             s_condition=(
                 "B_ref=1.5 T, f_ref=60 Hz, 29 ga / 0.014 in / 0.36 mm "
                 "fully-processed; this is the ASTM A677 36F155 max-spec value, "
@@ -526,18 +524,16 @@ m19_silicon_steel = Material(
             s_confidence="datasheet",
         ),
         resistivity_at_20C=_PV(
-            d_value=48e-8,
+            d_value=50e-8,
             s_units="Ohm*m",
-            s_source=_CLEVELAND_CLIFFS_DIMAX_2023
-            + " -- DI-MAX Non-Oriented Electrical Steels published "
-            "electrical resistivity for the Fe-3.0Si fully-processed "
-            "M19 grade = 48 micro-Ohm-cm = 48e-8 Ohm*m. The Si "
-            "addition raises Fe resistivity from ~10 micro-Ohm-cm "
-            "(pure alpha-Fe) to ~48 micro-Ohm-cm at 3 wt% Si -- this "
-            "is the property that suppresses eddy-current loss in "
-            "electrical steel.",
-            s_condition="20 C, longitudinal, fully-processed",
-            s_confidence="datasheet",
+            s_source=_DOE_AMES_ELT234 + " -- comparison table R = 50 micro-Ohm-cm for AK Steel M19 "
+            "0.35 mm",
+            s_condition="room temperature assumed: the table names none",
+            s_confidence="standard",
+            s_notes=(
+                "The maker prints 50 micro-Ohm-cm for M-15 and 43 for M-27, and no value for M-19 "
+                "(Cleveland-Cliffs, DI-MAX product data, April 2026, Table 8)."
+            ),
         ),
         # ── DC B-H curve (v1.2.0): gating dataset for nonlinear FEM
         #
@@ -729,19 +725,6 @@ m19_silicon_steel = Material(
             s_condition="20 C, DSC measurement on 29-ga lamination",
             s_confidence="measured",
         ),
-        thermal_expansion=_PV(
-            d_value=12.0e-6,
-            s_units="1/K",
-            s_source=_CLEVELAND_CLIFFS_DIMAX_2023
-            + " -- DI-MAX Non-Oriented Electrical Steels published "
-            "mean coefficient of thermal expansion 20-500 deg C = "
-            "12.0 x 10^-6 /deg C for the Fe-3.0Si fully-processed "
-            "grade. Standard Fe-3Si CTE across the 20-500 deg C "
-            "range; the Si addition slightly raises bulk CTE vs "
-            "pure alpha-Fe (~11.8e-6 /K) by lattice expansion.",
-            s_condition="20-500 C, mean linear CTE for Fe-3.0Si",
-            s_confidence="datasheet",
-        ),
         curie_temp=_PV(
             d_value=745.0,
             s_units="C",
@@ -749,29 +732,11 @@ m19_silicon_steel = Material(
             s_condition="alloy Curie point (intrinsic Fe-3wt%Si property)",
             s_confidence="standard",
             s_notes=(
-                "Curie temperature is well below the C-5 coating service "
-                "limit (200 deg C) and the typical max operating temp for "
-                "lamination service: it is published as a material-"
-                "physics constant, not an operational limit. Same value "
-                "applies to m270_35a_silicon_steel by shared 3 wt% Si-Fe "
+                "Well above any operating temperature for lamination service: "
+                "a material-physics constant, not an operational limit. Same "
+                "value applies to m270_35a_silicon_steel by shared 3 wt% Si-Fe "
                 "composition per EN 10106 / ASTM A677."
             ),
-        ),
-        max_operating_temp=_PV(
-            d_value=200.0,
-            s_units="C",
-            s_source=_CLEVELAND_CLIFFS_DIMAX_2023
-            + " -- DI-MAX C-5 inorganic surface insulation service "
-            "limit is 200 deg C continuous (per AK/Cleveland-"
-            "Cliffs DI-MAX product guidance for C-5 inorganic "
-            "coatings; standard ASTM A677 fully-processed grades "
-            "ship with C-5 by default). Above 200 deg C the C-5 "
-            "inorganic coating begins to degrade, raising "
-            "interlaminar conductivity and eddy-current loss; "
-            "the underlying Fe-3wt%Si alloy is thermally stable "
-            "well above this point.",
-            s_condition="C-5 inorganic coating service limit",
-            s_confidence="datasheet",
         ),
     ),
     crystal_anisotropy=CrystalAnisotropy(
@@ -848,7 +813,7 @@ m270_35a_silicon_steel = Material(
         "EN 10106 M270-35A (specific core loss 2.70 W/kg at 1.5T/50Hz, 0.35 mm thickness)"
     ),
     s_catalog_version=_S_CATALOG_VERSION,
-    s_last_reviewed=_S_LAST_REVIEWED,
+    s_last_reviewed="2026-12-27",
     structural=Structural(
         youngs_modulus=_PV(
             d_value=197e9,
@@ -951,20 +916,6 @@ m270_35a_silicon_steel = Material(
                 "between M19 and M270-35A by shared composition)"
             ),
             s_confidence="measured",
-        ),
-        thermal_expansion=_PV(
-            d_value=12.0e-6,
-            s_units="1/K",
-            s_source=_CLEVELAND_CLIFFS_DIMAX_2023
-            + " -- DI-MAX Non-Oriented Electrical Steels publishes "
-            "mean CTE 20-500 deg C = 12.0 x 10^-6 /deg C for the "
-            "Fe-3.0Si fully-processed grade. M270-35A and M19 "
-            "share the 3 wt% Si-Fe composition per EN 10106 / "
-            "ASTM A677 nomenclature; same intrinsic CTE applies. "
-            "Grade distinction is core-loss spec + lamination "
-            "thickness, not bulk alloy CTE.",
-            s_condition="20-500 C, mean linear CTE for Fe-3.0Si",
-            s_confidence="standard",
         ),
         curie_temp=_PV(
             d_value=745.0,

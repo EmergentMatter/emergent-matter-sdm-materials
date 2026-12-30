@@ -2,23 +2,23 @@
 
 **This document is auto-generated. Edit the Python catalog files, then regenerate with `uv run python scripts/generate_catalog_doc.py`. Do not hand-edit this file.**
 
-_Last generated: 2026-10-16 17:05 UTC_
+_Last generated: 2026-12-27 09:42 UTC_
 
 ---
 
 ## Summary
 
-**Catalog version:** `1.0.0` &nbsp;·&nbsp; **Package version:** `1.0.0`
+**Catalog version:** `1.1.1` &nbsp;·&nbsp; **Package version:** `1.1.1`
 
-**37 materials** &nbsp;·&nbsp; **433 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
+**37 materials** &nbsp;·&nbsp; **430 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
 
 **Confidence breakdown:**
 
 | `s_confidence` | Count | Share |
 |---|---:|---:|
-| `measured` | 8 | 1.8% |
-| `datasheet` | 298 | 68.8% |
-| `standard` | 127 | 29.3% |
+| `measured` | 8 | 1.9% |
+| `datasheet` | 295 | 68.6% |
+| `standard` | 127 | 29.5% |
 
 **By category:**
 
@@ -1318,7 +1318,7 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 **Specification:** Cleveland-Cliffs (formerly AK Steel) DI-MAX M-19, ASTM A677 grade 36F155, 29 gauge (0.014 in / 0.36 mm), C-5 surface insulation, fully-processed
 
-**Category:** `soft_magnetic` &nbsp;·&nbsp; **Catalog version:** 1.0.0 &nbsp;·&nbsp; **Last reviewed:** 2026-06-10
+**Category:** `soft_magnetic` &nbsp;·&nbsp; **Catalog version:** 1.0.0 &nbsp;·&nbsp; **Last reviewed:** 2026-12-27
 
 #### Structural
 
@@ -1334,10 +1334,10 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
-| `resistivity_at_20C` | 4.800e-07 Ohm*m | 20 C, longitudinal, fully-processed | `datasheet` | Cleveland-Cliffs, 'DI-MAX Non-Oriented Electrical Steels Product Data,' June 2023 (© 2023 Cleveland-Cliffs Inc.), Table 5: Fully Processe... |
+| `resistivity_at_20C` | 5.000e-07 Ohm*m | room temperature assumed: the table names none | `standard` | Cui, Anderson, Kramer, 'Soft Magnets to Achieve High-Efficiency Electric Drive Motors of Exceptional Power Density,' DOE Vehicle Technolo... |
 | `relative_permeability` | 8000.0 | 20 C, 1 kHz, 1 T peak (DOE/Ames Lab measurement) | `standard` | Cui, Anderson, Kramer, 'Soft Magnets to Achieve High-Efficiency Electric Drive Motors of Exceptional Power Density,' DOE Vehicle Technolo... |
 | `saturation_flux` | 2 T | 20 C, saturation polarization for 3.2% Si-Fe | `standard` | Cui, Anderson, Kramer, 'Soft Magnets to Achieve High-Efficiency Electric Drive Motors of Exceptional Power Density,' DOE Vehicle Technolo... |
-| `core_loss` | 3.42 W/kg | B_ref=1.5 T, f_ref=60 Hz, 29 ga / 0.014 in / 0.36 mm fully-processed; this is the ASTM A677 36F155 max-spec value, NOT a typical-value (typical sits ~3.2 W/kg per NREL / MIT 6.061 datasets) | `datasheet` | Cleveland-Cliffs, 'DI-MAX Non-Oriented Electrical Steels Product Data,' June 2023 (© 2023 Cleveland-Cliffs Inc.), Table 5: Fully Processe... |
+| `core_loss` | 3.42 W/kg | B_ref=1.5 T, f_ref=60 Hz, 29 ga / 0.014 in / 0.36 mm fully-processed; this is the ASTM A677 36F155 max-spec value, NOT a typical-value (typical sits ~3.2 W/kg per NREL / MIT 6.061 datasets) | `datasheet` | Cleveland-Cliffs, 'DI-MAX Non-Oriented Electrical Steels' product data, April 2026 (©2026 Cleveland-Cliffs Inc.), retrieved 2026-12-27 fr... |
 
 #### Thermal
 
@@ -1345,8 +1345,6 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 |---|---|---|---|---|
 | `thermal_conductivity` | 21.9 W/(m*K) | 20 C, lamination-stack effective thermal conductivity (includes inter-laminar C-5 coating). Use for FEM stator models with full-stack geometry. Single-sheet intrinsic k is higher (~25-30 W/(m*K) per handbook 3% Si Fe); use the intrinsic value for single-lamination heat-conduction models. | `measured` | Cousineau, Bennion et al., 'Experimental Characterization and Modeling of Thermal Resistance of Electric Machine Lamination Stacks,' NREL... |
 | `specific_heat` | 463.0 J/(kg*K) | 20 C, DSC measurement on 29-ga lamination | `measured` | Cousineau, Bennion et al., 'Experimental Characterization and Modeling of Thermal Resistance of Electric Machine Lamination Stacks,' NREL... |
-| `max_operating_temp` | 200.0 C | C-5 inorganic coating service limit | `datasheet` | Cleveland-Cliffs, 'DI-MAX Non-Oriented Electrical Steels Product Data,' June 2023 (© 2023 Cleveland-Cliffs Inc.), Table 5: Fully Processe... |
-| `thermal_expansion` | 1.200e-05 1/K | 20-500 C, mean linear CTE for Fe-3.0Si | `datasheet` | Cleveland-Cliffs, 'DI-MAX Non-Oriented Electrical Steels Product Data,' June 2023 (© 2023 Cleveland-Cliffs Inc.), Table 5: Fully Processe... |
 | `curie_temp` | 745.0 C | alloy Curie point (intrinsic Fe-3wt%Si property) | `standard` | Bozorth, *Ferromagnetism* (IEEE Press reissue 1993), Ch. 7. The canonical reference for Curie temperatures of Fe-Si and Fe-Co alloys: Fe-... |
 
 #### Crystal Anisotropy
@@ -1367,7 +1365,7 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 **Specification:** EN 10106 M270-35A (specific core loss 2.70 W/kg at 1.5T/50Hz, 0.35 mm thickness)
 
-**Category:** `soft_magnetic` &nbsp;·&nbsp; **Catalog version:** 1.0.0 &nbsp;·&nbsp; **Last reviewed:** 2026-06-10
+**Category:** `soft_magnetic` &nbsp;·&nbsp; **Catalog version:** 1.0.0 &nbsp;·&nbsp; **Last reviewed:** 2026-12-27
 
 #### Structural
 
@@ -1393,7 +1391,6 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 |---|---|---|---|---|
 | `thermal_conductivity` | 25 W/(m*K) | 20 C, single-sheet intrinsic 3 wt% Si-Fe; for full lamination-stack effective k use a supplier-specific value (NREL/IJHMT measured 21.9 W/(m*K) for the M19 + C-5 stack) | `standard` | Cousineau, Bennion et al., 'Experimental Characterization and Modeling of Thermal Resistance of Electric Machine Lamination Stacks,' NREL... |
 | `specific_heat` | 463.0 J/(kg*K) | 20 C, DSC-measured 3 wt% Si-Fe intrinsic c_p (transfers between M19 and M270-35A by shared composition) | `measured` | Cousineau, Bennion et al., 'Experimental Characterization and Modeling of Thermal Resistance of Electric Machine Lamination Stacks,' NREL... |
-| `thermal_expansion` | 1.200e-05 1/K | 20-500 C, mean linear CTE for Fe-3.0Si | `standard` | Cleveland-Cliffs, 'DI-MAX Non-Oriented Electrical Steels Product Data,' June 2023 (© 2023 Cleveland-Cliffs Inc.), Table 5: Fully Processe... |
 | `curie_temp` | 745.0 C | alloy Curie point (intrinsic Fe-3wt%Si property) | `standard` | Bozorth, *Ferromagnetism* (IEEE Press reissue 1993), Ch. 7. The canonical reference for Curie temperatures of Fe-Si and Fe-Co alloys: Fe-... |
 
 #### Crystal Anisotropy
