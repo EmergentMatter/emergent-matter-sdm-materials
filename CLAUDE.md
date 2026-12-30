@@ -45,6 +45,11 @@ A downstream entry built on a catalog material uses `derive_material`
 (`derivation.py`), never a copy: inherited values stay the base's objects,
 each override carries a reason, and the derived entry always gets a new id.
 
+How a material is drawn (`looks.py`) is kept apart from `Material`, in a table
+by name: no solver reads it, a name may have a look before it has a catalog
+entry, and hardly any look is measured. The table here holds measured colors
+only, so the Tier 1 rule stands; a downstream catalog adds chosen looks.
+
 ## Naming conventions
 
 Shared baseline: see [STYLE.md](STYLE.md), the `d_`/`n_`/`b_`/`s_` prefix
