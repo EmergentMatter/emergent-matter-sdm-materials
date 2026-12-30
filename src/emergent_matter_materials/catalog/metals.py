@@ -258,6 +258,45 @@ _CDA_C93200 = (
     "Properties' and 'Mechanical Properties' tables (room temperature, 68 F / 20 C), "
     "retrieved 2026-09-17 from https://alloys.copper.org/alloy/C93200"
 )
+_CLF_COLD_ROLLED = (
+    "Cleveland-Cliffs 'Cold-Rolled Steels' product data bulletin (June 2024, (c) 2024 "
+    "Cleveland-Cliffs Inc.), retrieved 2026-12-25 from https://www.clevelandcliffs.com/"
+    "_assets/_af66d43b11de87ea61215bf484d8f8bf/clevelandcliffs/db/1190/10473/file/"
+    "CLF_ProductData_Cold+Rolled_62024.pdf"
+)
+_CLF_HOT_ROLLED = (
+    "Cleveland-Cliffs 'Hot-Rolled Steels' product data bulletin (June 2025, (c) 2025 "
+    "Cleveland-Cliffs Inc.), retrieved 2026-12-25 from https://www.clevelandcliffs.com/"
+    "_assets/_44232ebbf32f67660c1d6a1104d40206/clevelandcliffs/db/1190/10480/file/"
+    "CLF_ProductData_HotRolled_062025.pdf"
+)
+_SIJ_CK75 = (
+    "SIJ Metal Ravne 'SIQUAL 1248 Steel' data sheet ((c) 2016 SIJ Metal Ravne d.o.o.), "
+    "retrieved 2026-12-25 from https://steelselector.sij.si/data/pdf/CK75.pdf. "
+    "'Physical properties (average values) at ambient temperature'"
+)
+_CARPENTER_52100 = (
+    "Carpenter Technology 'CarTech 52100 Alloy' data sheet (edition date 06/01/1993, "
+    "(c) 2020 CRS Holdings Inc.), retrieved 2026-12-25 from "
+    "https://www.carpentertechnology.com/hubfs/7407324/"
+    "Material%20Saftey%20Data%20Sheets/52100.pdf. 'Physical Properties'"
+)
+_CDA_C36000 = (
+    "Copper Development Association, alloy C36000 (Free-Cutting Brass) page in the CDA alloy "
+    "database, 'Physical Properties' table, retrieved 2026-12-25 from "
+    "https://alloys.copper.org/alloy/C36000"
+)
+_ISO_898_1 = (
+    "ISO 898-1:2013, Table 3 'Mechanical and physical properties of bolts, screws and studs', "
+    "property class 12.9, retrieved 2026-12-27 from the text of the standard at "
+    "https://standards.iteh.ai/catalog/standards/iso/3f0eaf9a-816b-4af7-8947-0bf298edf1ec/"
+    "iso-898-1-2013"
+)
+_UNBRAKO_GUIDE = (
+    "Unbrako 'Product Guide', Technical Section, p.124, Table 16 'Physical properties of "
+    "materials used to manufacture alloy steel SHCS's', retrieved 2026-12-25 from "
+    "https://www.unbrako.com/images/downloads/Unbrako_US_Product_Guide.pdf"
+)
 _AK_STEEL_304_PDS = (
     "AK Steel '304/304L Stainless Steel' Product Data Sheet, Doc# "
     "304/304L-S-8-01-07 (Rev. 7/07), retrieved 2026-05-24 from "
@@ -300,6 +339,12 @@ _TIMKEN_PRACTICAL_DATA_18 = (
     "from https://22178764.fs1.hubspotusercontent-na1.net/hubfs/"
     "22178764/Sullivansteelservice_May2023/PDF/Practical-Data-For-"
     "Metallurgists-TimkenSteel_20170126.pdf"
+)
+_METALLUS_PRACTICAL_DATA_19 = (
+    "Metallus (formerly TimkenSteel), 'Practical Data for Metallurgists' (19th Edition, (c) 2024 "
+    "Metallus Inc.), p.126 'Handy Physical Constants', retrieved 2026-12-27 from "
+    "https://metallus.com/wp-content/uploads/2024/01/"
+    "Practical-Data-Guide-For-Metallurgists-Metallus-2024-1.pdf"
 )
 
 # ── Pure-Cu primary sources added in v0.6.0 ─────────────────────────────────
@@ -2182,12 +2227,280 @@ c93200_bearing_bronze = Material(
 )
 
 
+# ── ASTM A1008 cold-rolled low-carbon sheet ────────────────────────────────
+#
+# What laser and stamping shops sell as "mild steel" or "low-carbon steel" in
+# sheet. AISI 1018 is mostly sold as cold-drawn bar, whose yield is far higher,
+# so a sheet part must not borrow a 1018 value.
+
+steel_a1008_cs = Material(
+    s_id="steel_a1008_cs",
+    s_description="Cold-rolled low-carbon steel sheet, ASTM A1008 Commercial Steel",
+    s_category="metal",
+    s_specification=(
+        "ASTM A1008 Commercial Steel (CS) Type B, below 0.15 % carbon, cold rolled, annealed "
+        "and temper rolled, 0.381-3.429 mm"
+    ),
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-25",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=200e9,
+            s_units="Pa",
+            s_source=_CLF_COLD_ROLLED + " -- Young's Modulus of Elasticity = 200 x 10^3 MPa",
+            s_condition="20 C",
+            s_confidence="datasheet",
+        ),
+        # The strengths stay out: for CS Type B the bulletin has typical ones only (yield 200 MPa,
+        # tensile 317 MPa), and resolve_design_strength() would hand them out as an allowable.
+        density=_PV(
+            d_value=7870.0,
+            s_units="kg/m^3",
+            s_source=_CLF_COLD_ROLLED + " -- Density = 7.87 g/cm^3",
+            s_condition="20 C",
+            s_confidence="datasheet",
+            s_notes="Hot-rolled A1011 sheet has the same density: " + _CLF_HOT_ROLLED + ".",
+        ),
+    ),
+    electromagnetic=Electromagnetic(
+        resistivity_at_20C=_PV(
+            d_value=1.42e-7,
+            s_units="Ohm*m",
+            s_source=_CLF_COLD_ROLLED + " -- Electrical Resistivity = 0.142 micro-Ohm*m",
+            s_condition="20 C",
+            s_confidence="datasheet",
+        ),
+    ),
+    thermal=Thermal(
+        # thermal_conductivity stays out as well: the bulletin's 89 W/(m*K) contradicts its own
+        # resistivity, at which electrons carry about 50 (Wiedemann-Franz law, 20 C).
+        specific_heat=_PV(
+            d_value=481.0,
+            s_units="J/(kg*K)",
+            s_source=_CLF_COLD_ROLLED + " -- Specific Heat = 481 J/kg/C in 50-100 C range",
+            s_condition="50-100 C mean",
+            s_confidence="datasheet",
+        ),
+        thermal_expansion=_PV(
+            d_value=12.4e-6,
+            s_units="1/K",
+            s_source=_CLF_COLD_ROLLED
+            + " -- Coefficient of Thermal Expansion, Low-Carbon/HSLAS = 12.4 um/m/C "
+            "in 20-100 C range",
+            s_condition="20-100 C mean",
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
+# ── AISI 1075 / C75S spring steel ──────────────────────────────────────────
+
+steel_1075 = Material(
+    s_id="steel_1075",
+    s_description="AISI 1075 high-carbon spring steel, for strip, shims and flat springs",
+    s_category="metal",
+    s_specification="AISI/SAE 1075, EN C75S (1.1248): C 0.75, Si 0.25, Mn 0.70 wt%",
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-25",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=210e9,
+            s_units="Pa",
+            s_source=_SIJ_CK75 + ": Modulus of elasticity = 210 x 10^3 N/mm^2",
+            s_condition="ambient temperature",
+            s_confidence="datasheet",
+        ),
+        density=_PV(
+            d_value=7850.0,
+            s_units="kg/m^3",
+            s_source=_SIJ_CK75 + ": Density = 7.85 g/cm^3",
+            s_condition="ambient temperature",
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
+# ── AISI 52100 bearing steel ───────────────────────────────────────────────
+
+steel_52100 = Material(
+    s_id="steel_52100",
+    s_description="AISI 52100 chromium bearing steel, for rolling-bearing rings and balls",
+    s_category="metal",
+    s_specification="AISI E52100 / UNS G52986 / AMS 6440, AMS 6444, ASTM A295",
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-25",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=200e9,
+            s_units="Pa",
+            s_source=_CARPENTER_52100 + ": Modulus of Elasticity (E) = 29.0 x 10^3 ksi. "
+            "Converted: 29.0 x 10^3 ksi x 6.894757 MPa/ksi = 199.9 GPa, stored as 200 GPa.",
+            s_confidence="datasheet",
+        ),
+        density=_PV(
+            d_value=7833.0,
+            s_units="kg/m^3",
+            s_source=_CARPENTER_52100 + ": Density = 0.2830 lb/in^3. Converted: "
+            "0.2830 x 27679.9 = 7833 kg/m^3.",
+            s_confidence="datasheet",
+            s_notes=(
+                "Of the steel alone. A whole bearing holds air, a cage and grease, so take its "
+                "mass from its maker and not from its envelope."
+            ),
+        ),
+    ),
+    thermal=Thermal(
+        thermal_expansion=_PV(
+            d_value=12.4e-6,
+            s_units="1/K",
+            s_source=_CARPENTER_52100 + ": Mean CTE = 6.90 x 10^-6 in/in/F. Converted: "
+            "6.90 x 1.8 = 12.4 x 10^-6 /K.",
+            s_condition="mean; the sheet names no temperature range",
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
+# ── Class 12.9 fastener steel ──────────────────────────────────────────────
+#
+# ISO 898-1 fixes the strength and leaves the alloy to the maker (typically a
+# Cr or Cr-Mo steel), so the strengths come from the standard, and the modulus
+# and the density from sources that speak for the whole family.
+
+alloy_steel_class_12_9 = Material(
+    s_id="alloy_steel_class_12_9",
+    s_description="Quenched and tempered alloy steel of property class 12.9 socket screws",
+    s_category="metal",
+    s_specification="ISO 898-1 property class 12.9, alloy steel, quenched and tempered",
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-27",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=207e9,
+            s_units="Pa",
+            s_source=_UNBRAKO_GUIDE + ": Young's Modulus E = 30,000,000 psi. Converted: "
+            "30 x 10^6 psi x 6894.757 Pa/psi = 206.8 GPa, stored as 207 GPa.",
+            s_confidence="datasheet",
+        ),
+        yield_stress=_PV(
+            d_value=1100e6,
+            s_units="Pa",
+            s_source=_ISO_898_1
+            + " -- No. 3, Stress at 0.2 % non-proportional elongation Rp0.2, min. = 1100 MPa",
+            s_condition="room temperature; specification minimum on a machined test piece",
+            s_confidence="standard",
+            s_notes="Stress under proof load, No. 5 of the same table, is 970 MPa.",
+        ),
+        ultimate_tensile=_PV(
+            d_value=1220e6,
+            s_units="Pa",
+            s_source=_ISO_898_1 + " -- No. 1, Tensile strength Rm, min. = 1220 MPa",
+            s_condition="room temperature; specification minimum",
+            s_confidence="standard",
+        ),
+        density=_PV(
+            d_value=7840.0,
+            s_units="kg/m^3",
+            s_source=_METALLUS_PRACTICAL_DATA_19
+            + " -- Densities, Carbon & Low-Alloy Steels = 0.283 lbm/in^3 = 7.84 g/cm^3",
+            s_confidence="datasheet",
+            s_notes="For the family of steels: neither ISO 898-1 nor the screw maker names one.",
+        ),
+    ),
+)
+
+
+# ── C36000 free-cutting brass ──────────────────────────────────────────────
+#
+# Physical properties only. The CDA page's strengths depend on the form, the
+# temper and the section, and no one row speaks for a turned part.
+
+c36000_free_cutting_brass = Material(
+    s_id="c36000_free_cutting_brass",
+    s_description="C36000 free-cutting brass, for turned parts and threaded inserts",
+    s_category="metal",
+    s_specification="UNS C36000 leaded brass (Cu 60.0-63.0, Pb 2.5-3.0, Zn balance, wt%)",
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-25",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=96.5e9,
+            s_units="Pa",
+            s_source=_CDA_C36000 + " -- Modulus of Elasticity in Tension = 14000 ksi. "
+            "Converted: 14000 ksi x 6.894757 MPa/ksi = 96,527 MPa.",
+            s_condition="20 C (68 F)",
+            s_confidence="standard",
+        ),
+        density=_PV(
+            d_value=8500.0,
+            s_units="kg/m^3",
+            s_source=_CDA_C36000 + " -- Density = 0.307 lb/cu in. at 68 F; Specific Gravity = 8.5",
+            s_condition="20 C (68 F)",
+            s_confidence="standard",
+        ),
+    ),
+    electromagnetic=Electromagnetic(
+        resistivity_at_20C=_PV(
+            d_value=6.63e-8,
+            s_units="Ohm*m",
+            s_source=_CDA_C36000 + " -- Electrical Conductivity = 26 % IACS at 68 F. Converted by "
+            "the IACS definition (100% IACS = 1.7241e-8 Ohm*m): 1.7241e-8 / 0.26 = 6.63e-8 Ohm*m.",
+            s_condition="20 C (68 F)",
+            s_confidence="standard",
+        ),
+    ),
+    thermal=Thermal(
+        thermal_conductivity=_PV(
+            d_value=116.0,
+            s_units="W/(m*K)",
+            s_source=_CDA_C36000 + " -- Thermal Conductivity = 67 Btu/(sq ft . ft . hr . F) at "
+            "68 F. Converted: 67 x 1.7307 = 116 W/(m*K).",
+            s_condition="20 C (68 F)",
+            s_confidence="standard",
+        ),
+        specific_heat=_PV(
+            d_value=377.0,
+            s_units="J/(kg*K)",
+            s_source=_CDA_C36000 + " -- Specific Heat Capacity = 0.09 Btu/(lb . F) at 68 F. "
+            "Converted: 0.09 x 4186.8 = 377 J/(kg*K).",
+            s_condition="20 C (68 F); source publishes 1 significant figure",
+            s_confidence="standard",
+        ),
+        thermal_expansion=_PV(
+            d_value=20.5e-6,
+            s_units="1/K",
+            s_source=_CDA_C36000 + " -- Coefficient of Thermal Expansion, 68-572 F = 11.4 x 10^-6 "
+            "per F. Converted: 11.4 x 1.8 = 20.5 x 10^-6 /K.",
+            s_condition="20-300 C (68-572 F) mean",
+            s_confidence="standard",
+        ),
+        melting_temp=_PV(
+            d_value=899.0,
+            s_units="C",
+            s_source=_CDA_C36000 + " -- Melting Point - Liquidus = 1650 F (899 C); Solidus = "
+            "1630 F (888 C)",
+            s_condition="liquidus (solidus 888 C)",
+            s_confidence="standard",
+            s_notes="Liquidus stored, matching the c93200_bearing_bronze convention.",
+        ),
+    ),
+)
+
+
 CATALOG: dict[str, Material] = {
     pure_copper.s_id: pure_copper,
     aluminum_6061_t6.s_id: aluminum_6061_t6,
     aluminum_1350_ec.s_id: aluminum_1350_ec,
+    c36000_free_cutting_brass.s_id: c36000_free_cutting_brass,
     c93200_bearing_bronze.s_id: c93200_bearing_bronze,
+    steel_a1008_cs.s_id: steel_a1008_cs,
+    steel_1075.s_id: steel_1075,
     steel_4140.s_id: steel_4140,
+    steel_52100.s_id: steel_52100,
+    alloy_steel_class_12_9.s_id: alloy_steel_class_12_9,
     stainless_304.s_id: stainless_304,
     stainless_316.s_id: stainless_316,
     stainless_17_4ph_h900.s_id: stainless_17_4ph_h900,
@@ -2197,13 +2510,18 @@ CATALOG: dict[str, Material] = {
 
 __all__ = [
     "CATALOG",
+    "alloy_steel_class_12_9",
     "aluminum_1350_ec",
     "aluminum_6061_t6",
+    "c36000_free_cutting_brass",
     "c93200_bearing_bronze",
     "pure_copper",
     "stainless_17_4ph_h900",
     "stainless_304",
     "stainless_316",
+    "steel_1075",
     "steel_4140",
+    "steel_52100",
+    "steel_a1008_cs",
     "titanium_6al_4v",
 ]

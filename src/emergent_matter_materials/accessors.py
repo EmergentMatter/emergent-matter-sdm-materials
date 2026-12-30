@@ -82,10 +82,16 @@ _ALIASES: dict[str, str] = {
     "SS316":      "stainless_316",
     "SS17_4PH_H900": "stainless_17_4ph_h900",
     "17_4PH_H900": "stainless_17_4ph_h900",
+    "C36000":     "c36000_free_cutting_brass",
     "C93200":     "c93200_bearing_bronze",
     "SAE_660":    "c93200_bearing_bronze",
     "Steel_4140": "steel_4140",
+    "Steel_1075": "steel_1075",
+    "C75S":       "steel_1075",   # its EN name
+    "Steel_52100": "steel_52100",
+    "A1008_CS":   "steel_a1008_cs",
     "PEEK":       "peek_unfilled",
+    "Zytel_101L": "nylon66_unfilled",
     "PEI":        "pei_ultem_1010",
     "NdFeB_N35":  "ndfeb_n35",
     "NdFeB_N42":  "ndfeb_n42",
@@ -109,11 +115,15 @@ _ALIASES: dict[str, str] = {
     # ── Insulation systems (added in v0.2.2 / v0.2.5)
     "Nomex_410":  "nomex_410",
     "Kapton_HN":  "kapton_hn",
+    "FR4":        "fr4_laminate",
     "Stycast_2850FT": "stycast_2850ft",
     "TPU_95A":    "tpu_elastollan_1195a",   # Shore 96A / 48D per the BASF range table
     "Elastollan_1195A": "tpu_elastollan_1195a",
     "MW_PAI_200": "mw_pai_class_200",
     "MW_PUR_130": "mw_pur_class_130",
+
+    # ── Adhesives
+    "Loctite_326": "loctite_aa_326",
 
     # ── Soft magnetic
     "M19":        "m19_silicon_steel",

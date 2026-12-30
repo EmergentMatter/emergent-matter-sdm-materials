@@ -295,11 +295,16 @@ def test_catalog_hiperco_bh_curve_loaded_with_warning_acknowledged():
 
 
 def test_catalog_other_materials_have_no_bh_curve():
-    """Only the three soft-magnetic materials with published curves
-    should have bh_curve populated in v1.2: everything else None."""
+    """Only the soft-magnetic materials whose source prints a curve have
+    bh_curve populated: everything else None."""
     import emergent_matter_materials as emm
 
-    expect_populated = {"m19_silicon_steel", "m270_35a_silicon_steel", "hiperco_50"}
+    expect_populated = {
+        "m19_silicon_steel",
+        "m270_35a_silicon_steel",
+        "hiperco_50",
+        "somaloy_700_3p",
+    }
     for s_id in emm.list_materials():
         mat = emm.get_material(s_id)
         if mat.electromagnetic is None:

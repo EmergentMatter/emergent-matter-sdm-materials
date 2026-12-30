@@ -198,6 +198,12 @@ _FERROXCUBE_3C95 = (
     "'3C95 SPECIFICATIONS' table (symbol / conditions / value / unit)"
 )
 
+_HOGANAS_SOMALOY_700_3P = (
+    "Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data "
+    "sheets, retrieved 2026-12-26 from https://www.hoganas.com/globalassets/downloads/libary/"
+    "somaloy_somaloy-3p-material-data_2273hog.pdf"
+)
+
 _DOE_AMES_ELT234 = (
     "Cui, Anderson, Kramer, 'Soft Magnets to Achieve High-Efficiency Electric "
     "Drive Motors of Exceptional Power Density,' DOE Vehicle Technologies Office "
@@ -1733,8 +1739,7 @@ metglas_2605sa1 = Material(
             ),
             s_confidence="datasheet",
             s_notes=(
-                "Amorphous Fe-B-Si ribbons have intrinsic resistivity ~10x "
-                "higher than crystalline Fe-3Si (M19 at 48 micro-Ohm-cm): "
+                "2.6 times the 50 micro-Ohm-cm of crystalline Fe-3Si (M19): "
                 "the absence of long-range crystallographic order disrupts "
                 "electron mean free path. Combined with the 25 micrometer "
                 "ribbon thickness (vs 350 micrometer for M19 lamination), "
@@ -2041,7 +2046,7 @@ vitroperm_500f = Material(
             s_notes=(
                 "Nanocrystalline VITROPERM has resistivity ~115 micro-Ohm-cm: "
                 "slightly lower than Metglas 2605SA1 amorphous (130 micro-Ohm-cm) "
-                "but still ~2-3x higher than crystalline Fe-3Si (48 micro-Ohm-cm) "
+                "but still ~2-3x higher than crystalline Fe-3Si (50 micro-Ohm-cm) "
                 "and >10x higher than pure Fe (10 micro-Ohm-cm). Combined with "
                 "the 16-18 micrometer ribbon thickness (twice as thin as Metglas), "
                 "this drives the order-of-magnitude reduction in eddy-current "
@@ -2402,6 +2407,217 @@ mu_metal = Material(
 )
 
 
+# ── Somaloy 700 3P pressed iron powder (soft magnetic composite) ────────────
+#
+# Iron particles with an insulating coat, pressed to shape. The flux may run in
+# any direction, and the loss climbs far more slowly with frequency than in a
+# solid core.
+
+_PRESSED_3P = "0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C"
+_RING_3P = _PRESSED_3P + "; ring of 55 mm outside, 45 mm inside, 5 mm high"
+
+somaloy_700_3p = Material(
+    s_id="somaloy_700_3p",
+    s_description="Somaloy 700 3P insulated iron powder (soft magnetic composite), 7.57 g/cm^3",
+    s_category="soft_magnetic",
+    s_specification="Höganäs Somaloy 700 3P (7.57): " + _PRESSED_3P,
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-30",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=190e9,
+            s_units="Pa",
+            s_source=_HOGANAS_SOMALOY_700_3P + " -- Young's modulus = 190 GPa (ASTM E 1876-99)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+        ),
+        poisson_ratio=_PV(
+            d_value=0.23,
+            s_units="",
+            s_source=_HOGANAS_SOMALOY_700_3P + " -- Poisson's ratio = 0.23 (ASTM E 1876-99)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+        ),
+        yield_stress=_PV(
+            d_value=65e6,
+            s_units="Pa",
+            s_source=_HOGANAS_SOMALOY_700_3P
+            + " -- Tensile strength/Yield strength = 65/65 MPa (SS-EN 10002-1, ISO 2740)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+            s_notes=(
+                "The same as the tensile strength, so expect it to break without yielding first. "
+                "In compression the sheet has a yield of 280 MPa."
+            ),
+        ),
+        ultimate_tensile=_PV(
+            d_value=65e6,
+            s_units="Pa",
+            s_source=_HOGANAS_SOMALOY_700_3P
+            + " -- Tensile strength/Yield strength = 65/65 MPa (SS-EN 10002-1, ISO 2740)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+        ),
+        flexural_strength=_PV(
+            d_value=125e6,
+            s_units="Pa",
+            s_source=_HOGANAS_SOMALOY_700_3P
+            + " -- Transverse rupture strength/150 C = 125/125 MPa (SS-ISO 3325)",
+            s_condition=_PRESSED_3P + "; the same at 150 C",
+            s_confidence="datasheet",
+            s_notes=(
+                "Strength depends on how a part is made. A study of the same powder forecasts "
+                "82.7 +/- 13.5 MPa at best, for parts pressed at 700 MPa and heated to 550 C "
+                "(Evangelista et al., IEEE Transactions on Magnetics 52(5), 2016, "
+                "doi 10.1109/TMAG.2016.2516964, abstract)."
+            ),
+        ),
+        compressive_strength=_PV(
+            d_value=550e6,
+            s_units="Pa",
+            s_source=_HOGANAS_SOMALOY_700_3P
+            + " -- Compressive Strength/Yield = 550/280 MPa (ASTM E9-89a)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+            s_notes="It yields at 280 MPa, so size a press fit by that.",
+        ),
+        density=_PV(
+            d_value=7570.0,
+            s_units="kg/m^3",
+            s_source=_HOGANAS_SOMALOY_700_3P + " -- Density = 7.57 g/cm^3 (SS-ISO 2738)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+            s_notes=(
+                "Pressed at 600 MPa the same powder comes to 7.40 g/cm^3, with other strengths, "
+                "permeability and losses: page 4 of the same document."
+            ),
+        ),
+    ),
+    electromagnetic=Electromagnetic(
+        resistivity_at_20C=_PV(
+            d_value=200e-6,
+            s_units="Ohm*m",
+            s_source=_HOGANAS_SOMALOY_700_3P + " -- Resistivity = 200 micro-Ohm*m",
+            s_condition=_RING_3P + "; the sheet names no temperature",
+            s_confidence="datasheet",
+            s_notes=(
+                "Of the pressed part as a whole. It sets the currents across a part, and the "
+                "sheet's loss law has a term of its own for those inside the particles "
+                "(see core_loss)."
+            ),
+        ),
+        relative_permeability=_PV(
+            d_value=850.0,
+            s_units="",
+            s_source=_HOGANAS_SOMALOY_700_3P + " -- mu_r-max = 850 (IEC 60404-4)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+            s_notes="The peak. Use bh_curve at an operating point.",
+        ),
+        # saturation_flux stays out: the sheet names none, and its curve ends still rising.
+        coercivity=_PV(
+            d_value=217.0,
+            s_units="A/m",
+            s_source=_HOGANAS_SOMALOY_700_3P + " -- H_C = 217 A/m (IEC 60404-4)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+        ),
+        core_loss=_PV(
+            d_value=10.0,
+            s_units="W/kg",
+            s_source=_HOGANAS_SOMALOY_700_3P
+            + " -- Core loss, 1.5 T, 50/60 Hz = 10/12 W/kg (CEI/IEC 60404-6:2003)",
+            s_condition="B_ref=1.5 T, f_ref=50 Hz; " + _RING_3P,
+            s_confidence="datasheet",
+            # No SteinmetzData: from 50 to 1000 Hz the sheet's losses rise with f^1.03 to f^1.21,
+            # below the lowest exponent (1.3) that it takes.
+            s_notes=(
+                "The sheet's loss law, verified there up to 1.5 T and 5000 Hz, in W/kg: "
+                "0.099 f B^1.75 + 0.000027 f^2 B^2 + B^2 f^2 d^2 / (1.8 * 7.57 * 200 * 1000), "
+                "with f in Hz, B in T, and d, the part's smallest cross section, in mm."
+            ),
+        ),
+        bh_curve=_BHCurve(
+            d_B_table_T=(
+                0.00,
+                0.02,
+                0.05,
+                0.11,
+                0.18,
+                0.48,
+                0.64,
+                0.85,
+                1.06,
+                1.25,
+                1.45,
+                1.65,
+                1.85,
+                2.01,
+                2.09,
+                2.15,
+                2.20,
+                2.25,
+                2.32,
+                2.38,
+                2.46,
+                2.50,
+            ),
+            d_H_table_A_m=(
+                0.0,
+                57.0,
+                96.0,
+                159.0,
+                218.0,
+                449.0,
+                624.0,
+                929.0,
+                1466.0,
+                2471.0,
+                5041.0,
+                11450.0,
+                25469.0,
+                49777.0,
+                74777.0,
+                99777.0,
+                124777.0,
+                149777.0,
+                189777.0,
+                229777.0,
+                279777.0,
+                304777.0,
+            ),
+            s_source=_HOGANAS_SOMALOY_700_3P
+            + " -- 'Magnetising curve. Data adjusted for use in Finite Element modelling'",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+            s_notes=(
+                "The sheet's table as printed, column B. One curve serves every direction: pressed "
+                "powder has no rolling direction (inferred, the sheet doesn't say so). The last "
+                "row, at 304777 A/m, has a polarization mu_0 M of 2.113 T beside its B of 2.50 T, "
+                "the highest that the sheet has. It names no saturation value."
+            ),
+        ),
+    ),
+    thermal=Thermal(
+        thermal_conductivity=_PV(
+            d_value=25.0,
+            s_units="W/(m*K)",
+            s_source=_HOGANAS_SOMALOY_700_3P + " -- Thermal conductivity = 25 W/m*K (ISO 22007-2)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+        ),
+        thermal_expansion=_PV(
+            d_value=11e-6,
+            s_units="1/K",
+            s_source=_HOGANAS_SOMALOY_700_3P
+            + " -- Thermal expansion = 11e-06 K^-1 (ASTM E 228/MPIF 35)",
+            s_condition=_PRESSED_3P,
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
 CATALOG: dict[str, Material] = {
     m19_silicon_steel.s_id: m19_silicon_steel,
     m270_35a_silicon_steel.s_id: m270_35a_silicon_steel,
@@ -2410,6 +2626,7 @@ CATALOG: dict[str, Material] = {
     vitroperm_500f.s_id: vitroperm_500f,
     mnzn_ferrite_3c95.s_id: mnzn_ferrite_3c95,
     mu_metal.s_id: mu_metal,
+    somaloy_700_3p.s_id: somaloy_700_3p,
 }
 
 
@@ -2421,5 +2638,6 @@ __all__ = [
     "metglas_2605sa1",
     "mnzn_ferrite_3c95",
     "mu_metal",
+    "somaloy_700_3p",
     "vitroperm_500f",
 ]

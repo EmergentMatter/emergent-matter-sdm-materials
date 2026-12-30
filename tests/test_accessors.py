@@ -133,6 +133,23 @@ def test_get_on_deleted_property_raises():
         get("Cu", "T_max")
 
 
+def test_m19_has_the_resistivity_that_is_printed_for_it():
+    assert get("m19_silicon_steel", "resistivity") == pytest.approx(50e-8, rel=1e-9)
+
+
+@pytest.mark.parametrize(
+    ("s_id", "s_property"),
+    [
+        ("m19_silicon_steel", "CTE"),
+        ("m19_silicon_steel", "T_max"),
+        ("m270_35a_silicon_steel", "CTE"),
+    ],
+)
+def test_what_no_document_prints_for_an_electrical_steel_is_refused(s_id, s_property):
+    with pytest.raises(ValueError, match="is None"):
+        get(s_id, s_property)
+
+
 def test_get_unknown_property_raises():
     with pytest.raises(KeyError, match="Unknown property"):
         get("Cu", "made_up_property")

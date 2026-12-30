@@ -2,7 +2,7 @@
 
 **This document is auto-generated. Edit the Python catalog files, then regenerate with `uv run python scripts/generate_catalog_doc.py`. Do not hand-edit this file.**
 
-_Last generated: 2026-12-27 09:42 UTC_
+_Last generated: 2026-12-30 07:42 UTC_
 
 ---
 
@@ -10,26 +10,27 @@ _Last generated: 2026-12-27 09:42 UTC_
 
 **Catalog version:** `1.1.1` &nbsp;·&nbsp; **Package version:** `1.1.1`
 
-**37 materials** &nbsp;·&nbsp; **430 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
+**47 materials** &nbsp;·&nbsp; **495 PropertyValues** &nbsp;·&nbsp; **100% Tier 1**
 
 **Confidence breakdown:**
 
 | `s_confidence` | Count | Share |
 |---|---:|---:|
-| `measured` | 8 | 1.9% |
-| `datasheet` | 295 | 68.6% |
-| `standard` | 127 | 29.5% |
+| `measured` | 8 | 1.6% |
+| `datasheet` | 351 | 70.9% |
+| `standard` | 136 | 27.5% |
 
 **By category:**
 
 | Category | Count |
 |---|---:|
 | `ceramic` | 2 |
+| `composite` | 1 |
 | `elastomer` | 1 |
 | `magnet` | 8 |
-| `metal` | 9 |
-| `polymer` | 10 |
-| `soft_magnetic` | 7 |
+| `metal` | 14 |
+| `polymer` | 13 |
+| `soft_magnetic` | 8 |
 
 ---
 
@@ -37,14 +38,19 @@ _Last generated: 2026-12-27 09:42 UTC_
 
 | Material ID | Category | Specification |
 |---|---|---|
+| `alloy_steel_class_12_9` | metal | ISO 898-1 property class 12.9, alloy steel, quenched and tempered |
 | `aln_maruwa_an170` | ceramic | MARUWA AlN substrate grade AN-170 (gray), 0.25-1.5 mm thickness, per the MARUWA AlN sub... |
 | `alnico_5_cast` | magnet | Arnold cast Alnico 5 (anisotropic, the most widely used Alnico grade), typical values p... |
 | `alumina_ad96` | ceramic | CoorsTek AD-96, nominal 96% Al2O3 sintered alumina (white), per the CoorsTek Advanced A... |
 | `aluminum_1350_ec` | metal | Aluminium 1350 (EC grade), 61.0% IACS per IEC 60889 (equiv. ASTM B230 wire / B233 redra... |
 | `aluminum_6061_t6` | metal | AA 6061-T6 (solution heat-treated + artificially aged) |
+| `araldite_ly_5052` | polymer | Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, cured for 8 h at 80 C |
+| `c36000_free_cutting_brass` | metal | UNS C36000 leaded brass (Cu 60.0-63.0, Pb 2.5-3.0, Zn balance, wt%) |
 | `c93200_bearing_bronze` | metal | UNS C93200 / SAE 660 high-leaded tin bronze (Cu 81-85, Sn 6.3-7.5, Pb 6-8, Zn 1-4 wt%),... |
+| `fr4_laminate` | composite | NEMA FR-4 / IEC 60893 EPGC 202 (Roechling Durostone EPF S3) |
 | `hiperco_50` | soft_magnetic | Carpenter Hiperco 50 / ASTM A801 Alloy Type 1 / MIL A 47182, 0.014 in (0.355 mm) strip,... |
 | `kapton_hn` | polymer | DuPont Kapton HN polyimide film, 25 um / 1 mil nominal gauge (product specification H-3... |
+| `loctite_aa_326` | polymer | Henkel LOCTITE AA 326 (LOCTITE 326), one-component anaerobic polyurethane methacrylate,... |
 | `m19_silicon_steel` | soft_magnetic | Cleveland-Cliffs (formerly AK Steel) DI-MAX M-19, ASTM A677 grade 36F155, 29 gauge (0.0... |
 | `m270_35a_silicon_steel` | soft_magnetic | EN 10106 M270-35A (specific core loss 2.70 W/kg at 1.5T/50Hz, 0.35 mm thickness) |
 | `metglas_2605sa1` | soft_magnetic | Hitachi Metals / Proterial / Metglas Inc. 2605SA1 amorphous alloy ribbon (Fe78B13Si9, 2... |
@@ -60,16 +66,21 @@ _Last generated: 2026-12-27 09:42 UTC_
 | `ndfeb_n50` | magnet | Sintered NdFeB N50 (Arnold catalog N50, equiv. Hitachi NEOMAX-50 etc.) |
 | `nomex_410` | polymer | DuPont Nomex 410 (meta-aramid PMIA, calendered insulation paper), 0.25 mm / 10 mil nomi... |
 | `nylon12_sls` | polymer | EOS PA 2200 (also Formlabs Nylon 12, HP MJF PA12) |
+| `nylon66_unfilled` | polymer | Celanese Zytel 101L NC010, lubricated PA66, ISO 16396-PA66,,M1G1NR,S14-030 |
 | `peek_unfilled` | polymer | Victrex PEEK 450G (unfilled, semi-crystalline, standard flow) |
 | `pei_ultem_1010` | polymer | SABIC Ultem Resin 1010 (Americas region): amorphous, transparent, general-purpose PEI |
 | `petg_3dprint` | polymer | Prusament PETG, Prusa Polymers a.s. (FDM filament, 1.75 +/- 0.02 mm diameter; test spec... |
 | `pla_3dprint` | polymer | Prusament PLA, Prusa Research a.s. (FDM filament, 1.75 mm diameter, line-standard mecha... |
 | `pure_copper` | metal | UNS C10100 (OFE copper) per ASTM B187, annealed, 101% IACS |
 | `smco_2_17` | magnet | Arnold Recoma 28 / Sm2Co17 sintered SmCo, transverse-pressed (BHmax nominal 28 MGOe = 2... |
+| `somaloy_700_3p` | soft_magnetic | Höganäs Somaloy 700 3P (7.57): 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, stea... |
 | `stainless_17_4ph_h900` | metal | UNS S17400 / ASTM A693 Grade 630 / AMS 5604 (sheet, strip, plate), Condition H 900: sol... |
 | `stainless_304` | metal | AISI 304 / UNS S30400 / EN 1.4301, annealed |
 | `stainless_316` | metal | AISI 316 / UNS S31600 / EN 1.4401, annealed |
+| `steel_1075` | metal | AISI/SAE 1075, EN C75S (1.1248): C 0.75, Si 0.25, Mn 0.70 wt% |
 | `steel_4140` | metal | AISI 4140, normalized at 870 C (1600 F), air cooled, 25 mm (1 in.) round |
+| `steel_52100` | metal | AISI E52100 / UNS G52986 / AMS 6440, AMS 6444, ASTM A295 |
+| `steel_a1008_cs` | metal | ASTM A1008 Commercial Steel (CS) Type B, below 0.15 % carbon, cold rolled, annealed and... |
 | `stycast_2850ft` | polymer | LOCTITE STYCAST 2850FT (alumina-filled epoxy, black) with LOCTITE CAT 9, mixed 100:3.5... |
 | `titanium_6al_4v` | metal | ASTM B348 Grade 5 / Ti-6Al-4V, annealed |
 | `tpu_elastollan_1195a` | elastomer | BASF Elastollan 1195 A 10 (11 Series polyether TPU, cylindrical granules, no lubricant)... |
@@ -83,6 +94,7 @@ _Last generated: 2026-12-27 09:42 UTC_
 |---|---|
 | `17_4PH_H900` | `stainless_17_4ph_h900` |
 | `3C95` | `mnzn_ferrite_3c95` |
+| `A1008_CS` | `steel_a1008_cs` |
 | `AD96` | `alumina_ad96` |
 | `AlN_AN170` | `aln_maruwa_an170` |
 | `AlNiCo_5` | `alnico_5_cast` |
@@ -91,11 +103,15 @@ _Last generated: 2026-12-27 09:42 UTC_
 | `Al_EC` | `aluminum_1350_ec` |
 | `Alnico_5` | `alnico_5_cast` |
 | `Alumina_96` | `alumina_ad96` |
+| `C36000` | `c36000_free_cutting_brass` |
+| `C75S` | `steel_1075` |
 | `C93200` | `c93200_bearing_bronze` |
 | `Cu` | `pure_copper` |
 | `Elastollan_1195A` | `tpu_elastollan_1195a` |
+| `FR4` | `fr4_laminate` |
 | `Hiperco` | `hiperco_50` |
 | `Kapton_HN` | `kapton_hn` |
+| `Loctite_326` | `loctite_aa_326` |
 | `M19` | `m19_silicon_steel` |
 | `M270_35A` | `m270_35a_silicon_steel` |
 | `MW_PAI_200` | `mw_pai_class_200` |
@@ -124,11 +140,14 @@ _Last generated: 2026-12-27 09:42 UTC_
 | `SS304` | `stainless_304` |
 | `SS316` | `stainless_316` |
 | `SmCo_2_17` | `smco_2_17` |
+| `Steel_1075` | `steel_1075` |
 | `Steel_4140` | `steel_4140` |
+| `Steel_52100` | `steel_52100` |
 | `Stycast_2850FT` | `stycast_2850ft` |
 | `TPU_95A` | `tpu_elastollan_1195a` |
 | `Ti_6Al_4V` | `titanium_6al_4v` |
 | `Vitroperm_500F` | `vitroperm_500f` |
+| `Zytel_101L` | `nylon66_unfilled` |
 
 **Deliberately NOT registered** (too ambiguous for engineering optimization without a disambiguator):
 
@@ -215,6 +234,42 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | `thermal_conductivity` | 24.7 W/(m*K) | 20 C | `datasheet` | CoorsTek, 'Advanced Alumina: Materials & Manufacturing Processes' brochure ((c) 2023 CoorsTek, document code 01023 L), properties table,... |
 | `specific_heat` | 880.0 J/(kg*K) | 100 C | `datasheet` | CoorsTek, 'Advanced Alumina: Materials & Manufacturing Processes' brochure ((c) 2023 CoorsTek, document code 01023 L), properties table,... |
 | `thermal_expansion` | 8.200e-06 1/K | 25-1000 C mean | `datasheet` | CoorsTek, 'Advanced Alumina: Materials & Manufacturing Processes' brochure ((c) 2023 CoorsTek, document code 01023 L), properties table,... |
+
+---
+
+### Category: `composite`
+
+### `fr4_laminate`
+
+**Description:** FR-4 glass-cloth epoxy laminate, the base of a circuit board
+
+**Specification:** NEMA FR-4 / IEC 60893 EPGC 202 (Roechling Durostone EPF S3)
+
+**Category:** `composite` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-25
+
+#### Structural
+
+**Strength basis:** `ultimate_tensile` &nbsp;·&nbsp; 440.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `ultimate_tensile` | 4.400e+08 Pa | parallel to the lamination | `datasheet` | Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version 1.0), retrieved 2026-12-25 from https://www.roe... |
+| `flexural_strength` | 5.400e+08 Pa | perpendicular to the lamination | `datasheet` | Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version 1.0), retrieved 2026-12-25 from https://www.roe... |
+| `compressive_strength` | 5.800e+08 Pa | perpendicular to the lamination | `datasheet` | Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version 1.0), retrieved 2026-12-25 from https://www.roe... |
+| `density` | 1900.0 kg/m^3 |  | `datasheet` | Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version 1.0), retrieved 2026-12-25 from https://www.roe... |
+
+#### Electromagnetic
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `dielectric_strength` | 1.600e+07 V/m | 90 C under oil, perpendicular to the lamination | `datasheet` | Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version 1.0), retrieved 2026-12-25 from https://www.roe... |
+| `relative_permittivity` | 5 | 50 Hz and 1 MHz | `datasheet` | Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version 1.0), retrieved 2026-12-25 from https://www.roe... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `max_operating_temp` | 130.0 C | temperature index per IEC 60216 | `datasheet` | Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version 1.0), retrieved 2026-12-25 from https://www.roe... |
 
 ---
 
@@ -566,6 +621,25 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 ### Category: `metal`
 
+### `alloy_steel_class_12_9`
+
+**Description:** Quenched and tempered alloy steel of property class 12.9 socket screws
+
+**Specification:** ISO 898-1 property class 12.9, alloy steel, quenched and tempered
+
+**Category:** `metal` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-27
+
+#### Structural
+
+**Strength basis:** `yield_stress` &nbsp;·&nbsp; 1100.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 2.070e+11 Pa |  | `datasheet` | Unbrako 'Product Guide', Technical Section, p.124, Table 16 'Physical properties of materials used to manufacture alloy steel SHCS's', re... |
+| `yield_stress` | 1.100e+09 Pa | room temperature; specification minimum on a machined test piece | `standard` | ISO 898-1:2013, Table 3 'Mechanical and physical properties of bolts, screws and studs', property class 12.9, retrieved 2026-12-27 from t... |
+| `ultimate_tensile` | 1.220e+09 Pa | room temperature; specification minimum | `standard` | ISO 898-1:2013, Table 3 'Mechanical and physical properties of bolts, screws and studs', property class 12.9, retrieved 2026-12-27 from t... |
+| `density` | 7840.0 kg/m^3 |  | `datasheet` | Metallus (formerly TimkenSteel), 'Practical Data for Metallurgists' (19th Edition, (c) 2024 Metallus Inc.), p.126 'Handy Physical Constan... |
+
 ### `aluminum_1350_ec`
 
 **Description:** EC-grade 1350 aluminium electrical conductor (>=99.5% Al), winding/conductor grade
@@ -640,6 +714,38 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | `c44` | 2.830e+10 Pa | 300 K single-crystal Al, ultrasonic measurement | `standard` | Kamm & Alers, 'Low-Temperature Elastic Moduli of Aluminum,' Journal of Applied Physics 35(2):327-330 (February 1964). DOI 10.1063/1.17133... |
 | `burgers_vector` | 2.864e-10 m | 293 K, FCC <110>{111} slip system | `standard` | Kamm & Alers, 'Low-Temperature Elastic Moduli of Aluminum,' Journal of Applied Physics 35(2):327-330 (February 1964). DOI 10.1063/1.17133... |
 | `stacking_fault_energy` | 0.166 J/m^2 | room temperature, pure Al single crystal, node-spacing TEM | `measured` | Carter & Holmes, 'The stacking-fault energy of nickel and aluminium,' Philosophical Magazine 35(5):1161-1172 (1977). DOI 10.1080/14786437... |
+
+### `c36000_free_cutting_brass`
+
+**Description:** C36000 free-cutting brass, for turned parts and threaded inserts
+
+**Specification:** UNS C36000 leaded brass (Cu 60.0-63.0, Pb 2.5-3.0, Zn balance, wt%)
+
+**Category:** `metal` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-25
+
+#### Structural
+
+**Strength basis:** none (no `yield_stress` or `ultimate_tensile`)
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 9.650e+10 Pa | 20 C (68 F) | `standard` | Copper Development Association, alloy C36000 (Free-Cutting Brass) page in the CDA alloy database, 'Physical Properties' table, retrieved... |
+| `density` | 8500.0 kg/m^3 | 20 C (68 F) | `standard` | Copper Development Association, alloy C36000 (Free-Cutting Brass) page in the CDA alloy database, 'Physical Properties' table, retrieved... |
+
+#### Electromagnetic
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `resistivity_at_20C` | 6.630e-08 Ohm*m | 20 C (68 F) | `standard` | Copper Development Association, alloy C36000 (Free-Cutting Brass) page in the CDA alloy database, 'Physical Properties' table, retrieved... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_conductivity` | 116.0 W/(m*K) | 20 C (68 F) | `standard` | Copper Development Association, alloy C36000 (Free-Cutting Brass) page in the CDA alloy database, 'Physical Properties' table, retrieved... |
+| `specific_heat` | 377.0 J/(kg*K) | 20 C (68 F); source publishes 1 significant figure | `standard` | Copper Development Association, alloy C36000 (Free-Cutting Brass) page in the CDA alloy database, 'Physical Properties' table, retrieved... |
+| `thermal_expansion` | 2.050e-05 1/K | 20-300 C (68-572 F) mean | `standard` | Copper Development Association, alloy C36000 (Free-Cutting Brass) page in the CDA alloy database, 'Physical Properties' table, retrieved... |
+| `melting_temp` | 899.0 C | liquidus (solidus 888 C) | `standard` | Copper Development Association, alloy C36000 (Free-Cutting Brass) page in the CDA alloy database, 'Physical Properties' table, retrieved... |
 
 ### `c93200_bearing_bronze`
 
@@ -865,6 +971,23 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | `burgers_vector` | 2.535e-10 m | 293 K, FCC <110>{111} slip system, gamma-Fe matrix | `standard` | Ledbetter, 'Predicted single-crystal elastic constants of stainless-steel 316,' Zeitschrift fuer Metallkunde 75(7):551-555 (1984). The re... |
 | `stacking_fault_energy` | 0.078 J/m^2 | room temperature, commercial 316 SS, XRD line-broadening + direct TEM node-spacing | `measured` | Schramm & Reed, 'Stacking fault energies of seven commercial austenitic stainless steels,' Metallurgical Transactions A 6(7):1345-1351 (J... |
 
+### `steel_1075`
+
+**Description:** AISI 1075 high-carbon spring steel, for strip, shims and flat springs
+
+**Specification:** AISI/SAE 1075, EN C75S (1.1248): C 0.75, Si 0.25, Mn 0.70 wt%
+
+**Category:** `metal` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-25
+
+#### Structural
+
+**Strength basis:** none (no `yield_stress` or `ultimate_tensile`)
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 2.100e+11 Pa | ambient temperature | `datasheet` | SIJ Metal Ravne 'SIQUAL 1248 Steel' data sheet ((c) 2016 SIJ Metal Ravne d.o.o.), retrieved 2026-12-25 from https://steelselector.sij.si/... |
+| `density` | 7850.0 kg/m^3 | ambient temperature | `datasheet` | SIJ Metal Ravne 'SIQUAL 1248 Steel' data sheet ((c) 2016 SIJ Metal Ravne d.o.o.), retrieved 2026-12-25 from https://steelselector.sij.si/... |
+
 ### `steel_4140`
 
 **Description:** AISI 4140 Chromium-Molybdenum alloy steel (normalized)
@@ -907,6 +1030,59 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | `c12` | 1.347e+11 Pa | 300 K single-crystal alpha-Fe, ultrasonic measurement | `standard` | Rayne & Chandrasekhar, 'Elastic Constants of Iron from 4.2 to 300 K,' Physical Review 122(6):1714-1716 (15 June 1961). DOI 10.1103/PhysRe... |
 | `c44` | 1.164e+11 Pa | 300 K single-crystal alpha-Fe, ultrasonic measurement | `standard` | Rayne & Chandrasekhar, 'Elastic Constants of Iron from 4.2 to 300 K,' Physical Review 122(6):1714-1716 (15 June 1961). DOI 10.1103/PhysRe... |
 | `burgers_vector` | 2.483e-10 m | 293 K, BCC <111> slip direction | `standard` | Rayne & Chandrasekhar, 'Elastic Constants of Iron from 4.2 to 300 K,' Physical Review 122(6):1714-1716 (15 June 1961). DOI 10.1103/PhysRe... |
+
+### `steel_52100`
+
+**Description:** AISI 52100 chromium bearing steel, for rolling-bearing rings and balls
+
+**Specification:** AISI E52100 / UNS G52986 / AMS 6440, AMS 6444, ASTM A295
+
+**Category:** `metal` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-25
+
+#### Structural
+
+**Strength basis:** none (no `yield_stress` or `ultimate_tensile`)
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 2.000e+11 Pa |  | `datasheet` | Carpenter Technology 'CarTech 52100 Alloy' data sheet (edition date 06/01/1993, (c) 2020 CRS Holdings Inc.), retrieved 2026-12-25 from ht... |
+| `density` | 7833.0 kg/m^3 |  | `datasheet` | Carpenter Technology 'CarTech 52100 Alloy' data sheet (edition date 06/01/1993, (c) 2020 CRS Holdings Inc.), retrieved 2026-12-25 from ht... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_expansion` | 1.240e-05 1/K | mean; the sheet names no temperature range | `datasheet` | Carpenter Technology 'CarTech 52100 Alloy' data sheet (edition date 06/01/1993, (c) 2020 CRS Holdings Inc.), retrieved 2026-12-25 from ht... |
+
+### `steel_a1008_cs`
+
+**Description:** Cold-rolled low-carbon steel sheet, ASTM A1008 Commercial Steel
+
+**Specification:** ASTM A1008 Commercial Steel (CS) Type B, below 0.15 % carbon, cold rolled, annealed and temper rolled, 0.381-3.429 mm
+
+**Category:** `metal` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-25
+
+#### Structural
+
+**Strength basis:** none (no `yield_stress` or `ultimate_tensile`)
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 2.000e+11 Pa | 20 C | `datasheet` | Cleveland-Cliffs 'Cold-Rolled Steels' product data bulletin (June 2024, (c) 2024 Cleveland-Cliffs Inc.), retrieved 2026-12-25 from https:... |
+| `density` | 7870.0 kg/m^3 | 20 C | `datasheet` | Cleveland-Cliffs 'Cold-Rolled Steels' product data bulletin (June 2024, (c) 2024 Cleveland-Cliffs Inc.), retrieved 2026-12-25 from https:... |
+
+#### Electromagnetic
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `resistivity_at_20C` | 1.420e-07 Ohm*m | 20 C | `datasheet` | Cleveland-Cliffs 'Cold-Rolled Steels' product data bulletin (June 2024, (c) 2024 Cleveland-Cliffs Inc.), retrieved 2026-12-25 from https:... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `specific_heat` | 481.0 J/(kg*K) | 50-100 C mean | `datasheet` | Cleveland-Cliffs 'Cold-Rolled Steels' product data bulletin (June 2024, (c) 2024 Cleveland-Cliffs Inc.), retrieved 2026-12-25 from https:... |
+| `thermal_expansion` | 1.240e-05 1/K | 20-100 C mean | `datasheet` | Cleveland-Cliffs 'Cold-Rolled Steels' product data bulletin (June 2024, (c) 2024 Cleveland-Cliffs Inc.), retrieved 2026-12-25 from https:... |
 
 ### `titanium_6al_4v`
 
@@ -957,6 +1133,32 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 
 ### Category: `polymer`
 
+### `araldite_ly_5052`
+
+**Description:** Araldite LY 5052 / Aradur 5052 low-viscosity epoxy resin, cured, without fibres
+
+**Specification:** Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, cured for 8 h at 80 C
+
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-30
+
+#### Structural
+
+**Strength basis:** `ultimate_tensile` &nbsp;·&nbsp; 84.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 3.000e+09 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `poisson_ratio` | 0.35 | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `ultimate_tensile` | 8.400e+07 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `flexural_strength` | 1.160e+08 Pa | cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_expansion` | 7.100e-05 1/K | 20-120 C mean, cured for 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+| `glass_transition` | 114.0 C | cured for 1 day at 23 C and 8 h at 80 C | `datasheet` | Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman Corporation), retrieved 2026-12-27 from http... |
+
 ### `kapton_hn`
 
 **Description:** DuPont Kapton HN general-purpose polyimide film, 25 um (1 mil) gauge
@@ -992,6 +1194,37 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | `thermal_conductivity` | 0.2 W/(m*K) | 23 C (296 K), ASTM D5470 | `datasheet` | DuPont 'Kapton HN Polyimide Film' technical data sheet, document QE-10206 (03/26), published by Qnity Electronics (the DuPont electronics... |
 | `specific_heat` | 1090.0 J/(kg*K) | differential calorimetry; temperature not stated on the sheet | `datasheet` | DuPont 'Kapton HN Polyimide Film' technical data sheet, document QE-10206 (03/26), published by Qnity Electronics (the DuPont electronics... |
 | `thermal_expansion` | 2.000e-05 1/K | -14 to 38 C, ASTM D-696, as-received film | `datasheet` | DuPont 'Kapton HN Polyimide Film' technical data sheet, document QE-10206 (03/26), published by Qnity Electronics (the DuPont electronics... |
+
+### `loctite_aa_326`
+
+**Description:** LOCTITE AA 326 acrylic adhesive, used to bond ferrites in electric motors
+
+**Specification:** Henkel LOCTITE AA 326 (LOCTITE 326), one-component anaerobic polyurethane methacrylate, with Activator 7649; recommended gap 0.1 mm, 0.5 mm at most
+
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-30
+
+#### Structural
+
+**Strength basis:** none (no `yield_stress` or `ultimate_tensile`)
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 3.000e+08 Pa | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+
+#### Electromagnetic
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `resistivity_at_20C` | 2.000e+11 Ohm*m | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+| `dielectric_strength` | 3.000e+07 V/m | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+| `relative_permittivity` | 5.6 | 100 Hz, cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_conductivity` | 0.1 W/(m*K) | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
+| `thermal_expansion` | 8.000e-05 1/K | cured for 7 days at 23 C | `datasheet` | Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en... |
 
 ### `mw_pai_class_200`
 
@@ -1099,6 +1332,43 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | Property | Value | Condition | Confidence | Source (head) |
 |---|---|---|---|---|
 | `melting_temp` | 176.0 C | EN ISO 11357-1 DSC | `datasheet` | EOS GmbH, 'PA 2200 Material Data Sheet' (current MDS page), specifically grade 'PA 2200 Balance' (the standard 120 µm layer thickness var... |
+
+### `nylon66_unfilled`
+
+**Description:** Unfilled injection-moulded nylon 6/6 (Celanese Zytel 101L)
+
+**Specification:** Celanese Zytel 101L NC010, lubricated PA66, ISO 16396-PA66,,M1G1NR,S14-030
+
+**Category:** `polymer` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-30
+
+#### Structural
+
+**Strength basis:** `yield_stress` &nbsp;·&nbsp; 55.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 1.400e+09 Pa | 23 C, conditioned | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `poisson_ratio` | 0.43 | conditioned | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `yield_stress` | 5.500e+07 Pa | 23 C, conditioned | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `density` | 1140.0 kg/m^3 | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+
+#### Electromagnetic
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `resistivity_at_20C` | 1.000e+12 Ohm*m | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `dielectric_strength` | 3.200e+07 V/m | dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `relative_permittivity` | 3.5 | 1 MHz, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_conductivity` | 0.24 W/(m*K) | solid | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `specific_heat` | 1680.0 J/(kg*K) | solid | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `thermal_expansion` | 1.000e-04 1/K | along the flow, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `glass_transition` | 70 C | 10 C/min, dry as moulded | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
+| `melting_temp` | 262.0 C | 10 C/min | `datasheet` | Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the Celanese Materials Database), retrieved 2026-12-2... |
 
 ### `peek_unfilled`
 
@@ -1505,6 +1775,44 @@ Properties are listed only when a Tier-1 primary source exists. Missing fields (
 | `thermal_expansion` | 1.200e-05 1/K | room temperature; range not stated on the sheet | `datasheet` | Magnetic Shield Corporation (Perfection Mica Company), 'MuMETAL Stress Annealed Sheet' data sheet (undated; typical values 'based on the... |
 | `curie_temp` | 420.0 C | perfection annealed | `datasheet` | Magnetic Shield Corporation (Perfection Mica Company), 'MuMETAL Stress Annealed Sheet' data sheet (undated; typical values 'based on the... |
 | `melting_temp` | 1450.0 C | single value published (no solidus/liquidus split) | `datasheet` | Magnetic Shield Corporation (Perfection Mica Company), 'MuMETAL Stress Annealed Sheet' data sheet (undated; typical values 'based on the... |
+
+### `somaloy_700_3p`
+
+**Description:** Somaloy 700 3P insulated iron powder (soft magnetic composite), 7.57 g/cm^3
+
+**Specification:** Höganäs Somaloy 700 3P (7.57): 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C
+
+**Category:** `soft_magnetic` &nbsp;·&nbsp; **Catalog version:** 1.1.1 &nbsp;·&nbsp; **Last reviewed:** 2026-12-30
+
+#### Structural
+
+**Strength basis:** `yield_stress` &nbsp;·&nbsp; 65.0 MPa &nbsp;·&nbsp; the design allowable `get_structural_strength()` returns
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `youngs_modulus` | 1.900e+11 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `poisson_ratio` | 0.23 | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `yield_stress` | 6.500e+07 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `ultimate_tensile` | 6.500e+07 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `flexural_strength` | 1.250e+08 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; the same at 150 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `compressive_strength` | 5.500e+08 Pa | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `density` | 7570.0 kg/m^3 | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+
+#### Electromagnetic
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `resistivity_at_20C` | 2.000e-04 Ohm*m | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; ring of 55 mm outside, 45 mm inside, 5 mm high; the sheet names no temperature | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `relative_permeability` | 850.0 | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `coercivity` | 217.0 A/m | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `core_loss` | 10 W/kg | B_ref=1.5 T, f_ref=50 Hz; 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C; ring of 55 mm outside, 45 mm inside, 5 mm high | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+
+#### Thermal
+
+| Property | Value | Condition | Confidence | Source (head) |
+|---|---|---|---|---|
+| `thermal_conductivity` | 25 W/(m*K) | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
+| `thermal_expansion` | 1.100e-05 1/K | 0.3 % 3P Lube, pressed at 800 MPa in a die at 80 C, steam-treated at 530 C | `datasheet` | Höganäs AB, 'Somaloy 700 3P 7.57 g/cm3' (3787HOG-2, (c) 2026), page 3 of its Somaloy 3P data sheets, retrieved 2026-12-26 from https://ww... |
 
 ### `vitroperm_500f`
 

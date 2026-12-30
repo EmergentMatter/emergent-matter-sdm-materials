@@ -762,6 +762,137 @@ nylon12_sls = Material(
 )
 
 
+# ── Unfilled nylon 6/6 ─────────────────────────────────────────────────────
+
+_CELANESE_ZYTEL_101L = (
+    "Celanese 'Zytel 101L NC010' data sheet (revised 2023-04-04, printed 2023-05-03 from the "
+    "Celanese Materials Database), retrieved 2026-12-25 from "
+    "https://quickparts.com/wp-content/uploads/2023/04/"
+    "zytel%C2%AE-101l-nc010-gb.pdf"
+)
+
+nylon66_unfilled = Material(
+    s_id="nylon66_unfilled",
+    s_description="Unfilled injection-moulded nylon 6/6 (Celanese Zytel 101L)",
+    s_category="polymer",
+    s_specification="Celanese Zytel 101L NC010, lubricated PA66, ISO 16396-PA66,,M1G1NR,S14-030",
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-30",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=1.4e9,
+            s_units="Pa",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Tensile Modulus, dry/cond. = 3100 / 1400 MPa (ISO 527-1/-2)",
+            s_condition="23 C, conditioned",
+            s_confidence="datasheet",
+            s_notes=(
+                "3100 MPa dry as moulded. Nylon 6/6 takes up water from room air, so a part in "
+                "service sits nearer the conditioned value."
+            ),
+        ),
+        poisson_ratio=_PV(
+            d_value=0.43,
+            s_units="",
+            s_source=_CELANESE_ZYTEL_101L + " -- Poisson's ratio, dry/cond. = 0.37 / 0.43",
+            s_condition="conditioned",
+            s_confidence="datasheet",
+            s_notes="0.37 dry as moulded.",
+        ),
+        yield_stress=_PV(
+            d_value=55e6,
+            s_units="Pa",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Yield stress, 50 mm/min, dry/cond. = 82 / 55 MPa (ISO 527-1/-2)",
+            s_condition="23 C, conditioned",
+            s_confidence="datasheet",
+            s_notes=(
+                "82 MPa dry as moulded. resolve_design_strength() hands the stored value out, so "
+                "it is the one for a part in room air."
+            ),
+        ),
+        density=_PV(
+            d_value=1140.0,
+            s_units="kg/m^3",
+            s_source=_CELANESE_ZYTEL_101L + " -- Density = 1140 kg/m^3 dry (ISO 1183)",
+            s_condition="dry as moulded",
+            s_confidence="datasheet",
+        ),
+    ),
+    electromagnetic=Electromagnetic(
+        resistivity_at_20C=_PV(
+            d_value=1e12,
+            s_units="Ohm*m",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Volume resistivity = 1E12 Ohm.m dry (IEC 62631-3-1)",
+            s_condition="dry as moulded",
+            s_confidence="datasheet",
+            s_notes="1E10 Ohm*m conditioned.",
+        ),
+        relative_permittivity=_PV(
+            d_value=3.5,
+            s_units="",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Relative permittivity, 1 MHz = 3.5 dry (IEC 62631-2-1)",
+            s_condition="1 MHz, dry as moulded",
+            s_confidence="datasheet",
+            s_notes="4 at 1 MHz conditioned; 3.8 dry and 11 conditioned at 100 Hz.",
+        ),
+        dielectric_strength=_PV(
+            d_value=32e6,
+            s_units="V/m",
+            s_source=_CELANESE_ZYTEL_101L + " -- Electric strength = 32 kV/mm dry (IEC 60243-1)",
+            s_condition="dry as moulded",
+            s_confidence="datasheet",
+            s_notes="28 kV/mm conditioned.",
+        ),
+    ),
+    thermal=Thermal(
+        thermal_conductivity=_PV(
+            d_value=0.24,
+            s_units="W/(m*K)",
+            s_source=_CELANESE_ZYTEL_101L + " -- Thermal conductivity = 0.24 W/(m K) (ISO 22007-2)",
+            s_condition="solid",
+            s_confidence="datasheet",
+        ),
+        specific_heat=_PV(
+            d_value=1680.0,
+            s_units="J/(kg*K)",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Spec. heat capacity solid = 1680 J/(kg K) (the maker's own method)",
+            s_condition="solid",
+            s_confidence="datasheet",
+        ),
+        thermal_expansion=_PV(
+            d_value=100e-6,
+            s_units="1/K",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Coeff. of linear therm. expansion, parallel = 100 E-6/K (ISO 11359-1/-2)",
+            s_condition="along the flow, dry as moulded",
+            s_confidence="datasheet",
+            s_notes="110 E-6/K across the flow.",
+        ),
+        glass_transition=_PV(
+            d_value=70.0,
+            s_units="C",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Glass transition temperature, 10 C/min = 70 C dry (ISO 11357-1/-3)",
+            s_condition="10 C/min, dry as moulded",
+            s_confidence="datasheet",
+            s_notes="40 C conditioned.",
+        ),
+        melting_temp=_PV(
+            d_value=262.0,
+            s_units="C",
+            s_source=_CELANESE_ZYTEL_101L
+            + " -- Melting temperature, 10 C/min = 262 C (ISO 11357-1/-3)",
+            s_condition="10 C/min",
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
 # ── DuPont Nomex 410 calendered aramid paper ───────────────────────────────
 #
 # v0.2.2 addition. The dominant motor stator slot-liner insulation.
@@ -1810,6 +1941,263 @@ stycast_2850ft = Material(
 )
 
 
+# ── Araldite LY 5052 / Aradur 5052 epoxy ───────────────────────────────────
+
+_HUNTSMAN_LY_5052 = (
+    "Huntsman 'Araldite LY 5052 / Aradur 5052' data sheet, issue of 30/11/2012 ((c) 2012 Huntsman "
+    "Corporation), retrieved 2026-12-27 from https://www.generaladhesivos.com/"
+    "proveedor-pegamento/1011hoja-tecnica-Araldite%20LY%205052_Aradur%205052.pdf. The issues of "
+    "03/2004 and 07/2007 have the same values, and so has the US issue of 06/2015, in kpsi and F. "
+    "The maker's product page is closed to automated readers: "
+    "https://products.huntsman.com/products/araldite-ly-5052-aradur-5052-evpimhyg"
+)
+_BAKED_LY_5052 = "cured for 8 h at 80 C"
+
+araldite_ly_5052 = Material(
+    s_id="araldite_ly_5052",
+    s_description="Araldite LY 5052 / Aradur 5052 low-viscosity epoxy resin, cured, without fibres",
+    s_category="polymer",
+    s_specification=(
+        "Huntsman Araldite LY 5052 with Aradur 5052, 100 : 38 by weight, " + _BAKED_LY_5052
+    ),
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-30",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=3.0e9,
+            s_units="Pa",
+            s_source=_HUNTSMAN_LY_5052 + " -- Tensile modulus = 3000 - 3200 MPa (ISO 527)",
+            s_condition=_BAKED_LY_5052,
+            s_confidence="datasheet",
+            s_notes=(
+                "The lower end of the range. 3450 to 3650 MPa when cured for 15 h at 50 C. The "
+                "sheet has no modulus for a warm resin. Nor has it a density for the cured one, so "
+                "none is stored: it prints 1.17 g/cm^3 for the liquid resin and 0.94 for the "
+                "hardener at 25 C (ISO 1675), which makes 1.096 for the liquid mix if their "
+                "volumes add up (inferred). A resin shrinks as it cures."
+            ),
+        ),
+        poisson_ratio=_PV(
+            d_value=0.35,
+            s_units="",
+            s_source=_HUNTSMAN_LY_5052 + " -- Poisson's ratio = 0.35",
+            s_condition=_BAKED_LY_5052,
+            s_confidence="datasheet",
+        ),
+        ultimate_tensile=_PV(
+            d_value=84e6,
+            s_units="Pa",
+            s_source=_HUNTSMAN_LY_5052 + " -- Tensile strength = 84 - 86 MPa (ISO 527)",
+            s_condition=_BAKED_LY_5052,
+            s_confidence="datasheet",
+            s_notes=(
+                "The lower end of the range, since a design has to stay under it, and the highest "
+                "stress: it breaks a little later, at 80 to 84 MPa. Of the resin itself. The sheet "
+                "has no strength for a joint between metals."
+            ),
+        ),
+        flexural_strength=_PV(
+            d_value=116e6,
+            s_units="Pa",
+            s_source=_HUNTSMAN_LY_5052 + " -- Flexural strength = 116 - 122 MPa (ISO 178)",
+            s_condition=_BAKED_LY_5052,
+            s_confidence="datasheet",
+            s_notes="The lower end of the range, since a design has to stay under it.",
+        ),
+        # density stays out: get() would hand the liquid mix's out for the cured resin.
+    ),
+    thermal=Thermal(
+        thermal_expansion=_PV(
+            d_value=71e-6,
+            s_units="1/K",
+            s_source=_HUNTSMAN_LY_5052
+            + " -- Coefficient of linear thermal expansion = 71 x 10^-6/K (ISO 11359-2)",
+            s_condition="20-120 C mean, " + _BAKED_LY_5052,
+            s_confidence="datasheet",
+        ),
+        glass_transition=_PV(
+            d_value=114.0,
+            s_units="C",
+            s_source=_HUNTSMAN_LY_5052 + " -- T_G = 114 - 122 C (ISO 11357-2, DSC, 10 K/min)",
+            s_condition="cured for 1 day at 23 C and 8 h at 80 C",
+            s_confidence="datasheet",
+            s_notes=(
+                "The lower end of the range, since a design has to stay under it. 120 to 134 C "
+                "when the second step is 4 h at 100 C, and 52 to 55 C after 2 days at 25 C alone."
+            ),
+        ),
+    ),
+)
+
+
+# ── LOCTITE AA 326 structural adhesive ─────────────────────────────────────
+
+_HENKEL_AA_326 = (
+    "Henkel 'LOCTITE AA 326' technical data sheet (August 2020), retrieved 2026-12-26 from "
+    "https://datasheets.tdx.henkel.com/LOCTITE-AA-326-en_GL.pdf"
+)
+_CURED_AA_326 = "cured for 7 days at 23 C"
+
+loctite_aa_326 = Material(
+    s_id="loctite_aa_326",
+    s_description="LOCTITE AA 326 acrylic adhesive, used to bond ferrites in electric motors",
+    s_category="polymer",
+    s_specification=(
+        "Henkel LOCTITE AA 326 (LOCTITE 326), one-component anaerobic polyurethane methacrylate, "
+        "with Activator 7649; recommended gap 0.1 mm, 0.5 mm at most"
+    ),
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-30",
+    structural=Structural(
+        youngs_modulus=_PV(
+            d_value=300e6,
+            s_units="Pa",
+            s_source=_HENKEL_AA_326 + " -- Tensile Modulus = 300 N/mm^2 (ISO 527-2)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+            s_notes=(
+                "What the sheet says of its strength, which has no slot here: a joint on "
+                "grit-blasted steel holds 24 N/mm^2 in tension (ISO 6922) and 15.2 N/mm^2 in lap "
+                "shear (ISO 4587), after 24 h at 23 C with the activator on one side. Heat "
+                "weakens it: the sheet's curve of lap shear strength, read by eye, has about 88 % "
+                "left at 50 C, 52 % at 80 C and 35 % at 100 C. The cured adhesive itself breaks "
+                "at 34 N/mm^2, stretched by 135 % (ISO 527). The sheet has a specific gravity "
+                "for the uncured adhesive alone, 1.05 at 23 C, so no density is stored."
+            ),
+        ),
+        # ultimate_tensile stays out: the adhesive itself holds more than a joint does, and
+        # resolve_design_strength() would hand its 34 N/mm^2 out as the allowable.
+        # density stays out: get() would hand the uncured one out for the cured adhesive.
+    ),
+    electromagnetic=Electromagnetic(
+        resistivity_at_20C=_PV(
+            d_value=2e11,
+            s_units="Ohm*m",
+            s_source=_HENKEL_AA_326 + " -- Volume Resistivity = 2 x 10^13 Ohm*cm (IEC 60093)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+        ),
+        dielectric_strength=_PV(
+            d_value=30e6,
+            s_units="V/m",
+            s_source=_HENKEL_AA_326 + " -- Dielectric Breakdown Strength = 30 kV/mm (IEC 60243-1)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+        ),
+        relative_permittivity=_PV(
+            d_value=5.6,
+            s_units="",
+            s_source=_HENKEL_AA_326 + " -- Dielectric Constant, 100 Hz = 5.6 (IEC 60250)",
+            s_condition="100 Hz, " + _CURED_AA_326,
+            s_confidence="datasheet",
+            s_notes="5.3 at 1 kHz and 4.6 at 1 MHz.",
+        ),
+    ),
+    thermal=Thermal(
+        thermal_conductivity=_PV(
+            d_value=0.1,
+            s_units="W/(m*K)",
+            s_source=_HENKEL_AA_326
+            + " -- Coefficient of Thermal Conductivity = 0.1 W/(m.K) (ISO 8302)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+        ),
+        # specific_heat stays out too: the sheet's 0.3 kJ/(kg*K) is less than a third of what
+        # nylon and polyimide hold in this catalog, too little for a plastic.
+        thermal_expansion=_PV(
+            d_value=80e-6,
+            s_units="1/K",
+            s_source=_HENKEL_AA_326
+            + " -- Coefficient of Thermal Expansion = 80 x 10^-6 K^-1 (ISO 11359-2)",
+            s_condition=_CURED_AA_326,
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
+# ── FR-4 glass-epoxy laminate ──────────────────────────────────────────────
+#
+# The bare laminate. A circuit board carries copper, solder mask and parts on
+# top of it, so its mass comes from its maker.
+
+_ROECHLING_EPF_S3 = (
+    "Roechling Industrial 'Durostone EPF S3' technical data sheet (release 02/09/2024, version "
+    "1.0), retrieved 2026-12-25 from https://www.roechling.com/fileadmin/assets/56/66/"
+    "Durostone%C2%AE%20EPF%20S3%20%E2%80%93%20Technical%20Data%20Sheet%20(IT)%20"
+    "%5B716656%5D.pdf. Average values"
+)
+
+fr4_laminate = Material(
+    s_id="fr4_laminate",
+    s_description="FR-4 glass-cloth epoxy laminate, the base of a circuit board",
+    s_category="composite",
+    s_specification="NEMA FR-4 / IEC 60893 EPGC 202 (Roechling Durostone EPF S3)",
+    s_catalog_version="1.1.1",
+    s_last_reviewed="2026-12-25",
+    structural=Structural(
+        ultimate_tensile=_PV(
+            d_value=440e6,
+            s_units="Pa",
+            s_source=_ROECHLING_EPF_S3 + " -- Tensile strength = 440 MPa (ISO 527)",
+            s_condition="parallel to the lamination",
+            s_confidence="datasheet",
+        ),
+        flexural_strength=_PV(
+            d_value=540e6,
+            s_units="Pa",
+            s_source=_ROECHLING_EPF_S3 + " -- Flexural strength = 540 MPa (ISO 178)",
+            s_condition="perpendicular to the lamination",
+            s_confidence="datasheet",
+            s_notes=(
+                "The sheet's 24 GPa is a modulus in bending (ISO 178), so youngs_modulus stays "
+                "empty."
+            ),
+        ),
+        compressive_strength=_PV(
+            d_value=580e6,
+            s_units="Pa",
+            s_source=_ROECHLING_EPF_S3 + " -- Compressive strength = 580 MPa (ISO 604)",
+            s_condition="perpendicular to the lamination",
+            s_confidence="datasheet",
+        ),
+        density=_PV(
+            d_value=1900.0,
+            s_units="kg/m^3",
+            s_source=_ROECHLING_EPF_S3 + " -- Density = 1.90 g/cm^3 (ISO 1183)",
+            s_confidence="datasheet",
+        ),
+    ),
+    electromagnetic=Electromagnetic(
+        relative_permittivity=_PV(
+            d_value=5.0,
+            s_units="",
+            s_source=_ROECHLING_EPF_S3
+            + " -- Relative permittivity (50 Hz / 1 MHz) = 5 (IEC 60250)",
+            s_condition="50 Hz and 1 MHz",
+            s_confidence="datasheet",
+        ),
+        dielectric_strength=_PV(
+            d_value=16e6,
+            s_units="V/m",
+            s_source=_ROECHLING_EPF_S3 + " -- Electric strength, 90 C under oil = 16 kV/mm "
+            "(IEC 60243)",
+            s_condition="90 C under oil, perpendicular to the lamination",
+            s_confidence="datasheet",
+        ),
+    ),
+    thermal=Thermal(
+        max_operating_temp=_PV(
+            d_value=130.0,
+            s_units="C",
+            s_source=_ROECHLING_EPF_S3 + " -- Temperature index = 130 (IEC 60216)",
+            s_condition="temperature index per IEC 60216",
+            s_confidence="datasheet",
+        ),
+    ),
+)
+
+
 # ── BASF Elastollan 1195 A: Shore 95A polyether TPU (soft-robotics / flexure grade)
 #
 # The v0.2.0 catalog deleted tpu_95a for MatWeb sourcing. The BASF product
@@ -1864,8 +2252,12 @@ CATALOG: dict[str, Material] = {
     nylon12_sls.s_id: nylon12_sls,
     pla_3dprint.s_id: pla_3dprint,
     petg_3dprint.s_id: petg_3dprint,
+    nylon66_unfilled.s_id: nylon66_unfilled,
     kapton_hn.s_id: kapton_hn,
     stycast_2850ft.s_id: stycast_2850ft,
+    araldite_ly_5052.s_id: araldite_ly_5052,
+    loctite_aa_326.s_id: loctite_aa_326,
+    fr4_laminate.s_id: fr4_laminate,
     tpu_elastollan_1195a.s_id: tpu_elastollan_1195a,
     nomex_410.s_id: nomex_410,
     mw_pai_class_200.s_id: mw_pai_class_200,
@@ -1875,11 +2267,15 @@ CATALOG: dict[str, Material] = {
 
 __all__ = [
     "CATALOG",
+    "araldite_ly_5052",
+    "fr4_laminate",
     "kapton_hn",
+    "loctite_aa_326",
     "mw_pai_class_200",
     "mw_pur_class_130",
     "nomex_410",
     "nylon12_sls",
+    "nylon66_unfilled",
     "peek_unfilled",
     "pei_ultem_1010",
     "petg_3dprint",
